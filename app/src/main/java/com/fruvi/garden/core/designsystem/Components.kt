@@ -425,6 +425,11 @@ fun FruviLogo(modifier: Modifier = Modifier, compact: Boolean = false) {
     }
 }
 
+private val TitleLineHeight = androidx.compose.ui.text.style.LineHeightStyle(
+    androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center,
+    androidx.compose.ui.text.style.LineHeightStyle.Trim.Both,
+)
+
 @Composable
 fun OutlinedTitle(text: String, fontSize: Int, fill: Color, modifier: Modifier = Modifier) {
     Box(modifier) {
@@ -433,6 +438,7 @@ fun OutlinedTitle(text: String, fontSize: Int, fill: Color, modifier: Modifier =
             style = TextStyle(
                 fontFamily = BalooFamily, fontWeight = FontWeight.ExtraBold, fontSize = fontSize.sp,
                 drawStyle = Stroke(width = fontSize / 4.5f), color = Color.White,
+                lineHeight = (fontSize * 1.05f).sp, lineHeightStyle = TitleLineHeight,
             ),
         )
         Text(
@@ -440,6 +446,7 @@ fun OutlinedTitle(text: String, fontSize: Int, fill: Color, modifier: Modifier =
             style = TextStyle(
                 fontFamily = BalooFamily, fontWeight = FontWeight.ExtraBold, fontSize = fontSize.sp,
                 brush = Brush.verticalGradient(listOf(fill.copy(alpha = 0.85f), fill)),
+                lineHeight = (fontSize * 1.05f).sp, lineHeightStyle = TitleLineHeight,
             ),
         )
     }
