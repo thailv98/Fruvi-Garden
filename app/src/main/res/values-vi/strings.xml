@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fruvi Garden</string>
+    <string name="logo_line_1">Fruvi</string>
+    <string name="logo_line_2">Garden</string>
+    <string name="loading">Đang tải…</string>
+    <string name="tagline">Cắt, xay, trồng và học thật vui!</string>
+
+    <string name="tab_home">Trang chủ</string>
+    <string name="tab_play">Chơi</string>
+    <string name="tab_smoothie">Sinh tố</string>
+    <string name="tab_garden">Khu vườn</string>
+    <string name="tab_collection">Bộ sưu tập</string>
+    <string name="tab_settings">Cài đặt</string>
+
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_coins">%1$d xu</string>
+    <string name="cd_stars">%1$d trên %2$d sao</string>
+    <string name="cd_pause">Tạm dừng trò chơi</string>
+    <string name="cd_lives">Còn %1$d mạng</string>
+    <string name="cd_game_area">Khu vực cắt quả. Vuốt qua trái cây để cắt.</string>
+    <string name="cd_game_area_tap">Khu vực chạm quả. Chạm vào trái cây để làm nổ.</string>
+    <string name="cd_locked">Đã khóa</string>
+    <string name="cd_close">Đóng</string>
+
+    <string name="home_play_now">Chơi ngay</string>
+    <string name="home_level">Cấp %1$d</string>
+    <string name="home_xp">Còn %1$d XP để lên cấp</string>
+    <string name="home_max_level">Đã đạt cấp tối đa!</string>
+    <string name="home_fruits_unlocked">Trái cây đã mở</string>
+    <string name="home_fruit_count">%1$d / %2$d</string>
+    <string name="home_daily_missions">Nhiệm vụ hằng ngày</string>
+    <string name="home_missions_progress">Hoàn thành %1$d / %2$d</string>
+    <string name="home_quick_access">Khám phá</string>
+    <string name="home_greeting">Xin chào, %1$s!</string>
+    <string name="home_best_score">Điểm cao nhất</string>
+
+    <string name="play_title">Chọn chế độ chơi</string>
+    <string name="mode_classic">Cổ điển</string>
+    <string name="mode_classic_desc">Cắt càng nhiều quả càng tốt. Đừng để rơi ba quả nhé!</string>
+    <string name="mode_time_attack">Đua thời gian</string>
+    <string name="mode_time_attack_desc">60 giây. Cắt liên tục để nhận điểm thưởng.</string>
+    <string name="mode_relax">Thư giãn</string>
+    <string name="mode_relax_desc">Không hẹn giờ, không áp lực. Cắt theo nhịp của bạn.</string>
+    <string name="mode_challenge">Thử thách</string>
+    <string name="mode_challenge_desc">20 màn chơi với những mục tiêu đặc biệt.</string>
+    <string name="mode_tap">Chạm nổ</string>
+    <string name="mode_tap_desc">Chạm vào những quả to đang bay để làm nổ. Rất hợp với bé.</string>
+    <string name="mode_two_player">Hai người chơi</string>
+    <string name="mode_two_player_desc">Lần lượt chơi trên một máy. Ai được nhiều điểm hơn?</string>
+    <string name="best_score_value">Cao nhất: %1$d</string>
+
+    <string name="challenge_title">Các màn thử thách</string>
+    <string name="challenge_level">Màn %1$d</string>
+    <string name="challenge_obj_score">Đạt %1$d điểm</string>
+    <string name="challenge_obj_slice_any">Cắt %1$d quả</string>
+    <string name="challenge_obj_slice_fruit">Cắt %1$d × %2$s</string>
+    <string name="challenge_obj_combo">Đạt combo %1$d</string>
+    <string name="challenge_obj_perfect">Thực hiện %1$d nhát cắt hoàn hảo</string>
+    <string name="challenge_limits">%1$d giây · tối đa %2$d lỗi</string>
+    <string name="challenge_cleared">Đã vượt qua</string>
+    <string name="challenge_locked_hint">Vượt qua màn trước để mở khóa</string>
+
+    <string name="hud_score">Điểm</string>
+    <string name="hud_time">%1$d giây</string>
+    <string name="hud_combo">Combo x%1$d</string>
+    <string name="hud_mistakes">Lỗi %1$d/%2$d</string>
+    <string name="hud_goal">Mục tiêu %1$d/%2$d</string>
+    <string name="hud_finish">Kết thúc</string>
+    <string name="float_perfect">Hoàn hảo!</string>
+    <string name="float_combo">Combo %1$d!</string>
+    <string name="float_miss">Ối!</string>
+    <string name="pause_title">Tạm dừng</string>
+    <string name="pause_resume">Tiếp tục</string>
+    <string name="pause_end_round">Kết thúc lượt</string>
+    <string name="pause_quit">Thoát ra menu</string>
+    <string name="pause_quit_hint">Thoát sẽ hủy lượt chơi này.</string>
+    <string name="get_ready">Chuẩn bị!</string>
+    <string name="go">Bắt đầu!</string>
+
+    <string name="results_title">Hoàn thành lượt chơi!</string>
+    <string name="results_game_over">Kết thúc</string>
+    <string name="results_challenge_won">Vượt qua thử thách!</string>
+    <string name="results_challenge_failed">Suýt nữa thôi! Thử lại nhé</string>
+    <string name="results_relax">Một lượt chơi thật thư thái!</string>
+    <string name="results_new_best">Kỷ lục mới!</string>
+    <string name="results_score">Điểm</string>
+    <string name="results_sliced">Quả đã cắt</string>
+    <string name="results_perfect">Nhát cắt hoàn hảo</string>
+    <string name="results_combo">Combo cao nhất</string>
+    <string name="results_time">Thời gian chơi</string>
+    <string name="results_seconds">%1$d giây</string>
+    <string name="results_rewards">Phần thưởng</string>
+    <string name="results_xp">+%1$d XP</string>
+    <string name="results_coins">+%1$d</string>
+    <string name="results_level_up">Lên cấp! Bạn đã đạt cấp %1$d</string>
+    <string name="results_unlocked">Mở khóa trái cây mới!</string>
+    <string name="results_already_claimed">Phần thưởng của lượt này đã được nhận.</string>
+    <string name="results_play_again">Chơi lại</string>
+    <string name="results_next_level">Màn tiếp theo</string>
+    <string name="results_home">Trang chủ</string>
+    <string name="results_top_fruits">Giỏ trái cây của bạn</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Hủy</string>
+    <string name="confirm">Xác nhận</string>
+    <string name="close">Đóng</string>
+    <string name="claim">Nhận</string>
+    <string name="claimed">Đã nhận</string>
+    <string name="locked">Đã khóa</string>
+    <string name="unlock">Mở khóa</string>
+    <string name="unlocked">Đã mở khóa</string>
+    <string name="not_enough_coins">Chưa đủ xu. Chơi thêm một lượt để kiếm xu nhé!</string>
+    <string name="purchase_success">Đã mở khóa!</string>
+    <string name="level_required">Đạt cấp %1$d</string>
+
+    <string name="rarity_common">Phổ biến</string>
+    <string name="rarity_uncommon">Ít gặp</string>
+    <string name="rarity_rare">Hiếm</string>
+    <string name="rarity_epic">Sử thi</string>
+    <string name="rarity_legendary">Huyền thoại</string>
+
+    <string name="color_red">Đỏ</string>
+    <string name="color_orange">Cam</string>
+    <string name="color_yellow">Vàng</string>
+    <string name="color_green">Xanh lá</string>
+    <string name="color_blue">Xanh lam</string>
+    <string name="color_purple">Tím</string>
+    <string name="color_pink">Hồng</string>
+    <string name="color_brown">Nâu</string>
+
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_audio">Âm thanh &amp; nhạc</string>
+    <string name="settings_music_volume">Âm lượng nhạc</string>
+    <string name="settings_sfx_volume">Âm lượng hiệu ứng</string>
+    <string name="settings_mute">Tắt toàn bộ âm thanh</string>
+    <string name="settings_music_track">Nhạc nền</string>
+    <string name="track_garden">Gió Khu Vườn</string>
+    <string name="track_playful">Trái Cây Nhún Nhảy</string>
+    <string name="track_off">Không phát nhạc</string>
+    <string name="settings_display">Hiển thị</string>
+    <string name="settings_reduced_motion">Giảm chuyển động</string>
+    <string name="settings_reduced_motion_desc">Làm dịu hiệu ứng nền và giảm xoay trái cây.</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="language_system">Theo thiết bị</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="settings_more">Thêm</string>
+</resources>

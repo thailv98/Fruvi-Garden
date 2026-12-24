@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fruvi Garden</string>
+    <string name="logo_line_1">Fruvi</string>
+    <string name="logo_line_2">Garden</string>
+    <string name="loading">Loading…</string>
+    <string name="tagline">Slice, blend, grow and learn!</string>
+
+    <!-- Navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_play">Play</string>
+    <string name="tab_smoothie">Smoothie</string>
+    <string name="tab_garden">Garden</string>
+    <string name="tab_collection">Collection</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Accessibility -->
+    <string name="cd_back">Go back</string>
+    <string name="cd_coins">%1$d coins</string>
+    <string name="cd_stars">%1$d of %2$d stars</string>
+    <string name="cd_pause">Pause game</string>
+    <string name="cd_lives">%1$d lives left</string>
+    <string name="cd_game_area">Fruit slicing area. Swipe across fruits to slice them.</string>
+    <string name="cd_game_area_tap">Fruit tapping area. Tap fruits to pop them.</string>
+    <string name="cd_locked">Locked</string>
+    <string name="cd_close">Close</string>
+
+    <!-- Home -->
+    <string name="home_play_now">Play Now</string>
+    <string name="home_level">Level %1$d</string>
+    <string name="home_xp">%1$d XP to next level</string>
+    <string name="home_max_level">Max level reached!</string>
+    <string name="home_fruits_unlocked">Fruits unlocked</string>
+    <string name="home_fruit_count">%1$d / %2$d</string>
+    <string name="home_daily_missions">Daily missions</string>
+    <string name="home_missions_progress">%1$d of %2$d completed</string>
+    <string name="home_quick_access">Explore</string>
+    <string name="home_greeting">Hello, %1$s!</string>
+    <string name="home_best_score">Best score</string>
+
+    <!-- Play menu -->
+    <string name="play_title">Choose a mode</string>
+    <string name="mode_classic">Classic</string>
+    <string name="mode_classic_desc">Slice as many fruits as you can. Don\'t let three fall!</string>
+    <string name="mode_time_attack">Time Attack</string>
+    <string name="mode_time_attack_desc">60 seconds. Keep a slicing streak for bonus points.</string>
+    <string name="mode_relax">Relax</string>
+    <string name="mode_relax_desc">No timer, no pressure. Slice at your own pace.</string>
+    <string name="mode_challenge">Challenge</string>
+    <string name="mode_challenge_desc">20 levels with special goals to complete.</string>
+    <string name="mode_tap">Tap Pop</string>
+    <string name="mode_tap_desc">Tap big floating fruits to pop them. Great for little hands.</string>
+    <string name="mode_two_player">Two Players</string>
+    <string name="mode_two_player_desc">Take turns on one device. Who scores more?</string>
+    <string name="best_score_value">Best: %1$d</string>
+
+    <!-- Challenge -->
+    <string name="challenge_title">Challenge levels</string>
+    <string name="challenge_level">Level %1$d</string>
+    <string name="challenge_obj_score">Score %1$d points</string>
+    <string name="challenge_obj_slice_any">Slice %1$d fruits</string>
+    <string name="challenge_obj_slice_fruit">Slice %1$d × %2$s</string>
+    <string name="challenge_obj_combo">Reach a %1$dx combo</string>
+    <string name="challenge_obj_perfect">Make %1$d Perfect Slices</string>
+    <string name="challenge_limits">%1$ds · max %2$d mistakes</string>
+    <string name="challenge_cleared">Cleared</string>
+    <string name="challenge_locked_hint">Clear the previous level to unlock</string>
+
+    <!-- Gameplay HUD -->
+    <string name="hud_score">Score</string>
+    <string name="hud_time">%1$ds</string>
+    <string name="hud_combo">Combo x%1$d</string>
+    <string name="hud_mistakes">Mistakes %1$d/%2$d</string>
+    <string name="hud_goal">Goal %1$d/%2$d</string>
+    <string name="hud_finish">Finish</string>
+    <string name="float_perfect">Perfect!</string>
+    <string name="float_combo">%1$d Combo!</string>
+    <string name="float_miss">Oops!</string>
+    <string name="pause_title">Paused</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_end_round">End round</string>
+    <string name="pause_quit">Quit to menu</string>
+    <string name="pause_quit_hint">Quitting discards this round.</string>
+    <string name="get_ready">Get ready!</string>
+    <string name="go">Go!</string>
+
+    <!-- Results -->
+    <string name="results_title">Round complete!</string>
+    <string name="results_game_over">Game over</string>
+    <string name="results_challenge_won">Challenge cleared!</string>
+    <string name="results_challenge_failed">So close! Try again</string>
+    <string name="results_relax">Lovely session!</string>
+    <string name="results_new_best">New best!</string>
+    <string name="results_score">Score</string>
+    <string name="results_sliced">Fruits sliced</string>
+    <string name="results_perfect">Perfect slices</string>
+    <string name="results_combo">Best combo</string>
+    <string name="results_time">Time played</string>
+    <string name="results_seconds">%1$ds</string>
+    <string name="results_rewards">Rewards</string>
+    <string name="results_xp">+%1$d XP</string>
+    <string name="results_coins">+%1$d</string>
+    <string name="results_level_up">Level up! You are now level %1$d</string>
+    <string name="results_unlocked">New fruits unlocked!</string>
+    <string name="results_already_claimed">Rewards for this round were already collected.</string>
+    <string name="results_play_again">Play again</string>
+    <string name="results_next_level">Next level</string>
+    <string name="results_home">Home</string>
+    <string name="results_top_fruits">Your fruit basket</string>
+
+    <!-- Generic -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="close">Close</string>
+    <string name="claim">Claim</string>
+    <string name="claimed">Claimed</string>
+    <string name="locked">Locked</string>
+    <string name="unlock">Unlock</string>
+    <string name="unlocked">Unlocked</string>
+    <string name="not_enough_coins">Not enough coins yet. Play a round to earn more!</string>
+    <string name="purchase_success">Unlocked!</string>
+    <string name="level_required">Reach level %1$d</string>
+
+    <!-- Rarity -->
+    <string name="rarity_common">Common</string>
+    <string name="rarity_uncommon">Uncommon</string>
+    <string name="rarity_rare">Rare</string>
+    <string name="rarity_epic">Epic</string>
+    <string name="rarity_legendary">Legendary</string>
+
+    <!-- Colours -->
+    <string name="color_red">Red</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_brown">Brown</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_audio">Sound &amp; music</string>
+    <string name="settings_music_volume">Music volume</string>
+    <string name="settings_sfx_volume">Sound effects volume</string>
+    <string name="settings_mute">Mute all sounds</string>
+    <string name="settings_music_track">Background music</string>
+    <string name="track_garden">Garden Breeze</string>
+    <string name="track_playful">Fruity Bounce</string>
+    <string name="track_off">No music</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_reduced_motion">Reduce motion</string>
+    <string name="settings_reduced_motion_desc">Calms background animations and fruit spinning.</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">Same as device</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="settings_more">More</string>
+</resources>
