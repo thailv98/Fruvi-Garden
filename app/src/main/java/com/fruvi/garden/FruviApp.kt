@@ -16,7 +16,7 @@ class FruviApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = containerFactory?.invoke(this) ?: AppContainer.create(this)
-        container.appScope.launch { container.progress.ensureInitialized() }
+        container.appScope.launch { container.initialize() }
         // Music and effects follow the whole-app lifecycle so audio stops in the background.
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) = container.audio.onForeground()

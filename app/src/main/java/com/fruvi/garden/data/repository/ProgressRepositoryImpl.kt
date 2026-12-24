@@ -172,6 +172,9 @@ class ProgressRepositoryImpl(
     override suspend fun resetAll() {
         db.withTransaction {
             dao.clearPlayer(); dao.clearStats(); dao.clearUnlocked(); dao.clearLedger(); dao.clearChallenge()
+            val world = db.worldDao()
+            world.clearRecipes(); world.clearMissions(); world.clearAchievements()
+            world.clearPlots(); world.clearDecorations(); world.clearLearning()
         }
         initialized = false
         ensureInitialized()

@@ -8,7 +8,13 @@ import com.fruvi.garden.core.common.SystemTimeProvider
 import com.fruvi.garden.core.common.TimeProvider
 import com.fruvi.garden.core.database.FruviDatabase
 import com.fruvi.garden.core.datastore.SettingsStore
+import com.fruvi.garden.data.repository.AchievementRepository
+import com.fruvi.garden.data.repository.GardenRepository
+import com.fruvi.garden.data.repository.LearningRepository
+import com.fruvi.garden.data.repository.MissionRepository
 import com.fruvi.garden.data.repository.ProgressRepositoryImpl
+import com.fruvi.garden.data.repository.SmoothieRepository
+import com.fruvi.garden.domain.usecase.ProgressCoordinator
 import com.fruvi.garden.domain.repository.ProgressRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,7 +33,20 @@ class AppContainer(
 ) {
     val appScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val progress: ProgressRepository = ProgressRepositoryImpl(database, time)
-    val coordinator = com.fruvi.garden.domain.usecase.ProgressCoordinator(progress)
+    val smoothies = SmoothieRepository(database, progress, time)
+    val garden = GardenRepository(database, progress, time)
+    val missions = MissionRepository(database, progress, time)
+    val achievements = AchievementRepository(database, progress, time)
+    val learning = LearningRepository(database)
+    val coordinator = ProgressCoordinator(progress, smoothies, garden, missions, achievements, learning)
+
+    /** Creates first-run rows for every system (idempotent). */
+    suspend fun initialize() {
+        progress.ensureInitialized()
+        garden.ensureInitialized()
+        missions.ensureToday()
+        coordinator.afterChange()
+    }
     val audio: AudioPlayer by lazy(audioFactory)
 
     companion object {

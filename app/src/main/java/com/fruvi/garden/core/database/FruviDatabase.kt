@@ -12,12 +12,19 @@ import androidx.room.RoomDatabase
         UnlockedFruitEntity::class,
         RewardLedgerEntity::class,
         ChallengeProgressEntity::class,
+        RecipeEntity::class,
+        MissionEntity::class,
+        AchievementEntity::class,
+        GardenPlotEntity::class,
+        DecorationEntity::class,
+        LearningProgressEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class FruviDatabase : RoomDatabase() {
     abstract fun progressDao(): ProgressDao
+    abstract fun worldDao(): WorldDao
 
     companion object {
         const val NAME = "fruvi_garden.db"

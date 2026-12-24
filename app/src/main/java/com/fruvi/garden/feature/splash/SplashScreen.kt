@@ -45,7 +45,7 @@ fun SplashScreen(onDone: () -> Unit) {
     val drop = remember { Animatable(-300f) }
     val reduced = Fruvi.reducedMotion
     LaunchedEffect(Unit) {
-        launch { container.progress.ensureInitialized() }
+        launch { container.initialize() }
         if (reduced) {
             scale.snapTo(1f); fade.snapTo(1f); drop.snapTo(0f)
             delay(600)
