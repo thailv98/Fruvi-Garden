@@ -184,7 +184,7 @@ private fun GameHud(hud: HudState, mode: GameMode, challengeLevel: Int, onPause:
 
 @Composable
 private fun Lives(lives: Int, max: Int) {
-    val desc = stringResource(R.string.cd_lives, lives.coerceAtLeast(0))
+    val desc = lives.coerceAtLeast(0).let { n -> androidx.compose.ui.res.pluralStringResource(R.plurals.cd_lives, n, n) }
     Row(Modifier.semantics(mergeDescendants = true) { contentDescription = desc }) {
         for (i in 0 until max) {
             Canvas(Modifier.size(26.dp).padding(1.dp)) {

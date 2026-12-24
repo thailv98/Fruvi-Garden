@@ -77,7 +77,6 @@ import com.fruvi.garden.core.di.LocalAppContainer
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fruvi.garden.feature.settings.SettingsScreen
 import com.fruvi.garden.feature.settings.SettingsLink
@@ -117,6 +116,13 @@ private val SETTINGS_LINKS = listOf(
 private inline fun <reified E : Enum<E>> enumArg(value: String?, fallback: E): E =
     runCatching { enumValueOf<E>(value.orEmpty()) }.getOrDefault(fallback)
 
+/**
+ * Pops the back stack only while the current screen is fully on-screen (RESUMED). A second back or
+ * quit tap during the exit transition would otherwise pop the screen underneath as well.
+ */
+fun NavHostController.popIfResumed(): Boolean =
+    if (currentBackStackEntry?.lifecycle?.currentState == androidx.lifecycle.Lifecycle.State.RESUMED) popBackStack() else false
+
 fun NavHostController.navigateTab(route: String) {
     navigate(route) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
@@ -139,7 +145,7 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
     val showBar = route in Routes.tabs
     val container = LocalAppContainer.current
     val audio = LocalAudio.current
-    val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     val missions by remember(container) {
         container.missions.observeToday(container.time.todayKey())
     }.collectAsStateWithLifecycle(initialValue = emptyList())
@@ -148,7 +154,7 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
     LaunchedEffect(container) {
         container.coordinator.unlockedAchievements.collect { def ->
             audio.play(Sfx.ACHIEVEMENT)
-            container.toaster.show(context.getString(R.string.achievement_unlocked, context.getString(def.titleRes)), ToastKind.TROPHY, def.iconFruit)
+            container.toaster.show(res.getString(R.string.achievement_unlocked, res.getString(def.titleRes)), ToastKind.TROPHY, def.iconFruit)
         }
     }
 
@@ -179,7 +185,7 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
                 )
             }
             composable(Routes.CHALLENGES) {
-                ChallengeSelectScreen(onBack = { navController.popBackStack() }, onStart = { navController.navigate(Routes.game(GameMode.CHALLENGE, it)) })
+                ChallengeSelectScreen(onBack = { navController.popIfResumed() }, onStart = { navController.navigate(Routes.game(GameMode.CHALLENGE, it)) })
             }
             composable(
                 Routes.GAME,
@@ -198,7 +204,7 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
                             popUpTo(Routes.GAME) { inclusive = true }
                         }
                     },
-                    onQuit = { navController.popBackStack() },
+                    onQuit = { navController.popIfResumed() },
                 )
             }
             composable(Routes.RESULTS, arguments = listOf(navArgument("summary") { type = NavType.StringType })) { backStack ->
@@ -218,7 +224,7 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
                 SmoothieLabScreen(onSelect = { navController.navigate(Routes.SMOOTHIE_SELECT) }, onRecipeBook = { navController.navigate(Routes.RECIPE_BOOK) })
             }
             composable(Routes.SMOOTHIE_SELECT) {
-                IngredientSelectScreen(onBack = { navController.popBackStack() }, onBlend = { navController.navigate(Routes.smoothieBlend(it)) })
+                IngredientSelectScreen(onBack = { navController.popIfResumed() }, onBlend = { navController.navigate(Routes.smoothieBlend(it)) })
             }
             composable(Routes.SMOOTHIE_BLEND, arguments = listOf(navArgument("ingredients") { type = NavType.StringType })) { backStack ->
                 val ids = IngredientSelection.parse(backStack.arguments?.getString("ingredients"))
@@ -229,7 +235,7 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
                             popUpTo(Routes.SMOOTHIE) { inclusive = false }
                         }
                     },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                 )
             }
             composable(
@@ -245,22 +251,22 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
                     onDone = { navController.popBackStack(Routes.SMOOTHIE, inclusive = false) },
                 )
             }
-            composable(Routes.RECIPE_BOOK) { RecipeBookScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.RECIPE_BOOK) { RecipeBookScreen(onBack = { navController.popIfResumed() }) }
             composable(Routes.GARDEN) {
                 GardenScreen(onPlot = { navController.navigate(Routes.plantDetails(it)) }, onShop = { navController.navigate(Routes.GARDEN_SHOP) })
             }
             composable(Routes.PLANT_DETAILS, arguments = listOf(navArgument("index") { type = NavType.IntType })) { backStack ->
-                PlantDetailsScreen(index = backStack.arguments?.getInt("index") ?: 0, onBack = { navController.popBackStack() })
+                PlantDetailsScreen(index = backStack.arguments?.getInt("index") ?: 0, onBack = { navController.popIfResumed() })
             }
-            composable(Routes.GARDEN_SHOP) { GardenShopScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.GARDEN_SHOP) { GardenShopScreen(onBack = { navController.popIfResumed() }) }
             composable(Routes.COLLECTION) {
                 CollectionScreen(onNavigate = { navController.navigate(it) })
             }
-            composable(Routes.PROFILE) { ProfileScreen(onBack = { navController.popBackStack() }, onNavigate = { navController.navigate(it) }) }
-            composable(Routes.ACHIEVEMENTS) { AchievementsScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.MISSIONS) { MissionsScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.PROFILE) { ProfileScreen(onBack = { navController.popIfResumed() }, onNavigate = { navController.navigate(it) }) }
+            composable(Routes.ACHIEVEMENTS) { AchievementsScreen(onBack = { navController.popIfResumed() }) }
+            composable(Routes.MISSIONS) { MissionsScreen(onBack = { navController.popIfResumed() }) }
             composable(Routes.LEARNING) {
-                LearningMenuScreen(onBack = { navController.popBackStack() }, onStart = { g, d -> navController.navigate(Routes.learningGame(g.name, d.name)) })
+                LearningMenuScreen(onBack = { navController.popIfResumed() }, onStart = { g, d -> navController.navigate(Routes.learningGame(g.name, d.name)) })
             }
             composable(
                 Routes.LEARNING_GAME,
@@ -274,9 +280,9 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
                     }
                 }
                 if (game == LearningGame.MEMORY) {
-                    MemoryGameScreen(difficulty, onBack = { navController.popBackStack() }, onFinished = finish)
+                    MemoryGameScreen(difficulty, onBack = { navController.popIfResumed() }, onFinished = finish)
                 } else {
-                    QuizGameScreen(game, difficulty, onBack = { navController.popBackStack() }, onFinished = finish)
+                    QuizGameScreen(game, difficulty, onBack = { navController.popIfResumed() }, onFinished = finish)
                 }
             }
             composable(
@@ -298,23 +304,23 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
                 )
             }
             composable(Routes.ENCYCLOPEDIA) {
-                EncyclopediaScreen(onBack = { navController.popBackStack() }, onFruit = { navController.navigate(Routes.fruitDetail(it)) })
+                EncyclopediaScreen(onBack = { navController.popIfResumed() }, onFruit = { navController.navigate(Routes.fruitDetail(it)) })
             }
             composable(Routes.FRUIT_DETAIL, arguments = listOf(navArgument("fruitId") { type = NavType.StringType })) { backStack ->
                 FruitDetailScreen(
                     fruitId = backStack.arguments?.getString("fruitId").orEmpty(),
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popIfResumed() },
                     onFruit = { id -> navController.navigate(Routes.fruitDetail(id)) { popUpTo(Routes.FRUIT_DETAIL) { inclusive = true } } },
                 )
             }
             composable(Routes.TWO_PLAYER) {
-                TwoPlayerMenuScreen(onBack = { navController.popBackStack() }, onStart = { navController.navigate(Routes.TWO_PLAYER_GAME) })
+                TwoPlayerMenuScreen(onBack = { navController.popIfResumed() }, onStart = { navController.navigate(Routes.TWO_PLAYER_GAME) })
             }
             composable(Routes.TWO_PLAYER_GAME) { TwoPlayerMatchScreen(onExit = { navController.popBackStack(Routes.TWO_PLAYER, inclusive = false) }) }
-            composable(Routes.MUSIC) { MusicScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.PARENT) { ParentZoneScreen(onBack = { navController.popBackStack() }, onNavigate = { navController.navigate(it) }) }
-            composable(Routes.PRIVACY) { PrivacyScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.MUSIC) { MusicScreen(onBack = { navController.popIfResumed() }) }
+            composable(Routes.PARENT) { ParentZoneScreen(onBack = { navController.popIfResumed() }, onNavigate = { navController.navigate(it) }) }
+            composable(Routes.PRIVACY) { PrivacyScreen(onBack = { navController.popIfResumed() }) }
+            composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popIfResumed() }) }
             composable(Routes.SETTINGS) {
                 SettingsScreen(onBack = null, links = SETTINGS_LINKS, onNavigate = { navController.navigate(it) })
             }

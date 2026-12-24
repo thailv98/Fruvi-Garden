@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- PluralsCandidate is ignored only where the count is always above 1 (catalog rewards,
+         prices, targets and limits, guarded by CatalogTest) or reads as "X of Y". -->
     <string name="about_body">Fruvi Garden is an offline fruit game for curious kids: slice fruit, blend smoothies, grow a garden and learn fruit names, colours and fun facts in English and Vietnamese. There are no ads, no in-app purchases, no accounts and no tracking.</string>
     <string name="about_credits">Game design, art, music and sound effects are original and made for Fruvi Garden. Fruit art is drawn by code. Font: Baloo 2, used under the SIL Open Font License 1.1.</string>
     <string name="about_credits_title">Credits</string>
@@ -43,10 +45,10 @@
     <string name="learning_correct">Correct!</string>
     <string name="learning_good">Good job!</string>
     <string name="learning_great">Amazing!</string>
-    <string name="learning_intro">Seven learning games with %1$d different tasks. Pick a level and play!</string>
+    <string name="learning_intro" tools:ignore="PluralsCandidate">Seven learning games with %1$d different tasks. Pick a level and play!</string>
     <string name="learning_keep_trying">Keep trying!</string>
     <string name="learning_question">Question %1$d of %2$d</string>
-    <string name="learning_result_score">%1$d out of %2$d</string>
+    <string name="learning_result_score" tools:ignore="PluralsCandidate">%1$d out of %2$d</string>
     <string name="learning_result_title">Well played</string>
     <string name="learning_score">Score: %1$d</string>
     <string name="learning_title">Learning Games</string>
@@ -64,7 +66,10 @@
     <string name="parent_gameplay">Gameplay</string>
     <string name="parent_gate_delete">Delete</string>
     <string name="parent_gate_intro">This area is for grown-ups. Please answer to continue.</string>
-    <string name="parent_gate_locked">Too many tries. Please wait %1$d seconds.</string>
+    <plurals name="parent_gate_locked">
+        <item quantity="one">Too many tries. Please wait %1$d second.</item>
+        <item quantity="other">Too many tries. Please wait %1$d seconds.</item>
+    </plurals>
     <string name="parent_gate_question">What is %1$d × %2$d?</string>
     <string name="parent_gate_wrong">That is not right. Try this one.</string>
     <string name="parent_hazards">Spiky hazards</string>

@@ -1,7 +1,6 @@
 package com.fruvi.garden.core.common
 
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -15,7 +14,7 @@ interface TimeProvider {
 
     companion object {
         fun dateKey(millis: Long, zone: ZoneId): String =
-            LocalDate.ofInstant(Instant.ofEpochMilli(millis), zone).format(DateTimeFormatter.ISO_LOCAL_DATE)
+            Instant.ofEpochMilli(millis).atZone(zone).toLocalDate().format(DateTimeFormatter.ISO_LOCAL_DATE)
     }
 }
 

@@ -37,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -98,31 +97,31 @@ fun stageName(stage: PlantStage): Int = when (stage) {
 private fun GardenEvents(vm: GardenViewModel) {
     val toaster = LocalToaster.current
     val audio = LocalAudio.current
-    val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     LaunchedEffect(vm) {
         vm.events.collect { e ->
             when (e) {
                 is GardenEvent.Action -> when (val r = e.result) {
-                    GardenActionResult.InsufficientCoins -> { audio.play(Sfx.WRONG); toaster.show(context.getString(R.string.not_enough_coins), ToastKind.ERROR) }
-                    GardenActionResult.NotAllowed -> { audio.play(Sfx.WRONG); toaster.show(context.getString(R.string.garden_not_now), ToastKind.ERROR) }
+                    GardenActionResult.InsufficientCoins -> { audio.play(Sfx.WRONG); toaster.show(res.getString(R.string.not_enough_coins), ToastKind.ERROR) }
+                    GardenActionResult.NotAllowed -> { audio.play(Sfx.WRONG); toaster.show(res.getString(R.string.garden_not_now), ToastKind.ERROR) }
                     is GardenActionResult.Harvested -> {
                         audio.play(Sfx.HARVEST)
                         toaster.show(
-                            context.getString(R.string.garden_harvested, context.getString(FruitCatalog.require(r.fruitId).nameRes), r.reward.coins, r.reward.xp),
+                            res.getString(R.string.garden_harvested, res.getString(FruitCatalog.require(r.fruitId).nameRes), r.reward.coins, r.reward.xp),
                             ToastKind.COINS, r.fruitId,
                         )
                     }
                     GardenActionResult.Success -> when (e.kind) {
                         GardenEvent.Kind.WATER -> audio.play(Sfx.WATER)
-                        GardenEvent.Kind.PLANT -> { audio.play(Sfx.GARDEN); toaster.show(context.getString(R.string.garden_planted), ToastKind.SUCCESS) }
-                        GardenEvent.Kind.BUY_PLOT -> { audio.play(Sfx.COIN); toaster.show(context.getString(R.string.garden_plot_bought), ToastKind.SUCCESS) }
-                        GardenEvent.Kind.UPGRADE -> { audio.play(Sfx.COIN); toaster.show(context.getString(R.string.garden_upgraded), ToastKind.SUCCESS) }
+                        GardenEvent.Kind.PLANT -> { audio.play(Sfx.GARDEN); toaster.show(res.getString(R.string.garden_planted), ToastKind.SUCCESS) }
+                        GardenEvent.Kind.BUY_PLOT -> { audio.play(Sfx.COIN); toaster.show(res.getString(R.string.garden_plot_bought), ToastKind.SUCCESS) }
+                        GardenEvent.Kind.UPGRADE -> { audio.play(Sfx.COIN); toaster.show(res.getString(R.string.garden_upgraded), ToastKind.SUCCESS) }
                         GardenEvent.Kind.HARVEST -> audio.play(Sfx.HARVEST)
                     }
                 }
                 is GardenEvent.Decoration -> when (e.result) {
-                    PurchaseResult.SUCCESS -> { audio.play(Sfx.COIN); toaster.show(context.getString(R.string.purchase_success), ToastKind.SUCCESS) }
-                    PurchaseResult.INSUFFICIENT_COINS -> { audio.play(Sfx.WRONG); toaster.show(context.getString(R.string.not_enough_coins), ToastKind.ERROR) }
+                    PurchaseResult.SUCCESS -> { audio.play(Sfx.COIN); toaster.show(res.getString(R.string.purchase_success), ToastKind.SUCCESS) }
+                    PurchaseResult.INSUFFICIENT_COINS -> { audio.play(Sfx.WRONG); toaster.show(res.getString(R.string.not_enough_coins), ToastKind.ERROR) }
                     PurchaseResult.ALREADY_OWNED, PurchaseResult.NOT_AVAILABLE -> Unit
                 }
             }

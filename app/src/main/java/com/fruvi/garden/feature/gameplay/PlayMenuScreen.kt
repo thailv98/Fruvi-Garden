@@ -134,7 +134,7 @@ fun ChallengeSelectScreen(onBack: () -> Unit, onStart: (Int) -> Unit) {
                             Text(stringResource(R.string.challenge_level, level.number), style = MaterialTheme.typography.titleMedium, color = Fruvi.palette.text)
                             Text(objectiveText(level), style = MaterialTheme.typography.bodyMedium, color = Fruvi.palette.text)
                             Text(
-                                if (unlocked) stringResource(R.string.challenge_limits, level.timeLimitSec, level.maxMistakes)
+                                if (unlocked) stringResource(R.string.challenge_limits, level.timeLimitSec, androidx.compose.ui.res.pluralStringResource(R.plurals.challenge_max_mistakes, level.maxMistakes, level.maxMistakes))
                                 else stringResource(R.string.challenge_locked_hint),
                                 style = MaterialTheme.typography.bodySmall, color = Fruvi.palette.textMuted,
                             )
@@ -162,5 +162,5 @@ fun objectiveText(level: ChallengeLevel): String = when (level.objective) {
         stringResource(FruitCatalog.require(level.fruitId ?: "apple").nameRes),
     )
     ChallengeObjective.COMBO -> stringResource(R.string.challenge_obj_combo, level.target)
-    ChallengeObjective.PERFECT -> stringResource(R.string.challenge_obj_perfect, level.target)
+    ChallengeObjective.PERFECT -> androidx.compose.ui.res.pluralStringResource(R.plurals.challenge_obj_perfect, level.target, level.target)
 }

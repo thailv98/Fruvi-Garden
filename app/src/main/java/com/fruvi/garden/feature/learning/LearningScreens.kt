@@ -34,7 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -222,7 +221,7 @@ private fun Prompt(q: LearningQuestion) {
 
 @Composable
 private fun OptionCard(option: LearningOption, index: Int, picked: Int?, correctIndex: Int, modifier: Modifier, onClick: () -> Unit) {
-    val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     val revealed = picked != null
     val border = when {
         revealed && index == correctIndex -> FruviColors.Leaf
@@ -230,9 +229,9 @@ private fun OptionCard(option: LearningOption, index: Int, picked: Int?, correct
         else -> Fruvi.palette.cardBorder
     }
     val label = when (option) {
-        is LearningOption.Fruit -> context.getString(FruitCatalog.require(option.fruitId).nameRes)
+        is LearningOption.Fruit -> res.getString(FruitCatalog.require(option.fruitId).nameRes)
         is LearningOption.Number -> option.value.toString()
-        is LearningOption.Color -> context.getString(colorFamilyName(option.family))
+        is LearningOption.Color -> res.getString(colorFamilyName(option.family))
     }
     val scale by animateFloatAsState(if (revealed && index == correctIndex) 1.06f else 1f, tween(250), label = "pick")
     Box(
@@ -240,7 +239,7 @@ private fun OptionCard(option: LearningOption, index: Int, picked: Int?, correct
             .clip(RoundedCornerShape(20.dp)).background(Fruvi.palette.card)
             .border(if (revealed && (index == correctIndex || index == picked)) 4.dp else 2.dp, border, RoundedCornerShape(20.dp))
             .selectable(selected = picked == index, enabled = !revealed, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = label; if (revealed && index == correctIndex) stateDescription = context.getString(R.string.learning_correct) }
+            .semantics { contentDescription = label; if (revealed && index == correctIndex) stateDescription = res.getString(R.string.learning_correct) }
             .testTag("option_$index"),
         contentAlignment = Alignment.Center,
     ) {

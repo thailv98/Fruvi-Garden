@@ -86,4 +86,14 @@ class CatalogTest {
         assertTrue(DecorationCatalog.all.size >= 8)
         assertEquals(DecorationCatalog.all.size, DecorationCatalog.all.map { it.id }.toSet().size)
     }
+
+    /** Strings such as "+%d coins" or "Slice %d fruits" are not plurals because these counts are always above 1. */
+    @Test fun `counts shown with plural nouns are always above one`() {
+        com.fruvi.garden.domain.model.Rarity.entries.forEach {
+            assertTrue(it.unlockPrice > 1 && it.harvestCoins > 1 && it.growMinutes > 1)
+        }
+        com.fruvi.garden.domain.catalog.MissionCatalog.pool.forEach { assertTrue(it.id, it.coins > 1 && it.xp > 1) }
+        com.fruvi.garden.domain.catalog.ChallengeCatalog.levels.forEach { assertTrue("level ${it.number}", it.target > 1) }
+        assertTrue(com.fruvi.garden.data.repository.SmoothieRules.MIN_INGREDIENTS > 1)
+    }
 }

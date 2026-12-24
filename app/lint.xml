@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- The adaptive launcher icon has no bitmap fallbacks, so AAPT needs the -v26 qualifier
+         even though minSdk is 26. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+    <!-- Language splits are turned off in the bundle config (bundle.language.enableSplit = false),
+         so in-app language switching needs no Play Core language downloads. -->
+    <issue id="AppBundleLocaleChanges" severity="ignore" />
+</lint>

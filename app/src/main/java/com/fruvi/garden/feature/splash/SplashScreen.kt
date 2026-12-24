@@ -59,7 +59,7 @@ fun SplashScreen(onDone: () -> Unit) {
     }
     GardenBackground(Modifier.clickable(onClick = onDone).testTag("splash")) {
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
-            Row(Modifier.offset(y = drop.value.dp)) {
+            Row(Modifier.offset { androidx.compose.ui.unit.IntOffset(0, drop.value.dp.roundToPx()) }) {
                 listOf("apple", "banana", "watermelon", "grapes").forEachIndexed { i, id ->
                     FruitImage(FruitCatalog.require(id).visual, null, Modifier.size(56.dp), rotation = (i - 1.5f) * 12f)
                 }

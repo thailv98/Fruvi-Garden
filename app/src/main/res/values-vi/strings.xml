@@ -14,14 +14,16 @@
     <string name="tab_settings">Cài đặt</string>
 
     <string name="cd_back">Quay lại</string>
-    <string name="cd_coins">%1$d xu</string>
+    <plurals name="cd_coins">
+        <item quantity="other">%1$d xu</item>
+    </plurals>
     <string name="cd_stars">%1$d trên %2$d sao</string>
     <string name="cd_pause">Tạm dừng trò chơi</string>
-    <string name="cd_lives">Còn %1$d mạng</string>
+    <plurals name="cd_lives">
+        <item quantity="other">Còn %1$d mạng</item>
+    </plurals>
     <string name="cd_game_area">Khu vực cắt quả. Vuốt qua trái cây để cắt.</string>
     <string name="cd_game_area_tap">Khu vực chạm quả. Chạm vào trái cây để làm nổ.</string>
-    <string name="cd_locked">Đã khóa</string>
-    <string name="cd_close">Đóng</string>
 
     <string name="home_play_now">Chơi ngay</string>
     <string name="home_level">Cấp %1$d</string>
@@ -33,7 +35,6 @@
     <string name="home_missions_progress">Hoàn thành %1$d / %2$d</string>
     <string name="home_quick_access">Khám phá</string>
     <string name="home_greeting">Xin chào, %1$s!</string>
-    <string name="home_best_score">Điểm cao nhất</string>
 
     <string name="play_title">Chọn chế độ chơi</string>
     <string name="mode_classic">Cổ điển</string>
@@ -56,8 +57,13 @@
     <string name="challenge_obj_slice_any">Cắt %1$d quả</string>
     <string name="challenge_obj_slice_fruit">Cắt %1$d × %2$s</string>
     <string name="challenge_obj_combo">Đạt combo %1$d</string>
-    <string name="challenge_obj_perfect">Thực hiện %1$d nhát cắt hoàn hảo</string>
-    <string name="challenge_limits">%1$d giây · tối đa %2$d lỗi</string>
+    <plurals name="challenge_obj_perfect">
+        <item quantity="other">Thực hiện %1$d nhát cắt hoàn hảo</item>
+    </plurals>
+    <string name="challenge_limits">%1$d giây · %2$s</string>
+    <plurals name="challenge_max_mistakes">
+        <item quantity="other">tối đa %1$d lỗi</item>
+    </plurals>
     <string name="challenge_cleared">Đã vượt qua</string>
     <string name="challenge_locked_hint">Vượt qua màn trước để mở khóa</string>
 
@@ -75,7 +81,6 @@
     <string name="pause_end_round">Kết thúc lượt</string>
     <string name="pause_quit">Thoát ra menu</string>
     <string name="pause_quit_hint">Thoát sẽ hủy lượt chơi này.</string>
-    <string name="get_ready">Chuẩn bị!</string>
     <string name="go">Bắt đầu!</string>
 
     <string name="results_title">Hoàn thành lượt chơi!</string>
@@ -103,16 +108,13 @@
 
     <string name="ok">OK</string>
     <string name="cancel">Hủy</string>
-    <string name="confirm">Xác nhận</string>
     <string name="close">Đóng</string>
     <string name="claim">Nhận</string>
     <string name="claimed">Đã nhận</string>
     <string name="locked">Đã khóa</string>
-    <string name="unlock">Mở khóa</string>
     <string name="unlocked">Đã mở khóa</string>
     <string name="not_enough_coins">Chưa đủ xu. Chơi thêm một lượt để kiếm xu nhé!</string>
     <string name="purchase_success">Đã mở khóa!</string>
-    <string name="level_required">Đạt cấp %1$d</string>
 
     <string name="rarity_common">Phổ biến</string>
     <string name="rarity_uncommon">Ít gặp</string>

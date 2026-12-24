@@ -50,7 +50,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -152,7 +151,7 @@ fun IngredientSelectScreen(onBack: () -> Unit, onBlend: (List<String>) -> Unit) 
     val container = LocalAppContainer.current
     val toaster = LocalToaster.current
     val audio = LocalAudio.current
-    val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     val vm: IngredientSelectViewModel = viewModel { IngredientSelectViewModel() }
     val selection by vm.selection.collectAsStateWithLifecycle()
     val unlocked by container.progress.unlockedFruits.collectAsStateWithLifecycle(initialValue = emptySet())
@@ -177,7 +176,7 @@ fun IngredientSelectScreen(onBack: () -> Unit, onBlend: (List<String>) -> Unit) 
                                 .background(if (id != null) Color(0xFFFFF1D6) else Color(0x14000000))
                                 .border(2.dp, if (id != null) FruviColors.Orange else Color(0x22000000), CircleShape)
                                 .then(if (id != null) Modifier.clickable(role = Role.Button, onClickLabel = stringResource(R.string.ingredients_remove)) { vm.toggle(id, unlocked) } else Modifier)
-                                .semantics { contentDescription = name ?: context.getString(R.string.ingredients_empty_slot) },
+                                .semantics { contentDescription = name ?: res.getString(R.string.ingredients_empty_slot) },
                             contentAlignment = Alignment.Center,
                         ) {
                             if (id != null) FruitImage(FruitCatalog.require(id).visual, null, Modifier.size(44.dp))
@@ -217,8 +216,8 @@ fun IngredientSelectScreen(onBack: () -> Unit, onBlend: (List<String>) -> Unit) 
                             .border(if (selected) 3.dp else 2.dp, if (selected) FruviColors.Orange else Fruvi.palette.cardBorder, RoundedCornerShape(18.dp))
                             .selectable(selected = selected, role = Role.Checkbox) {
                                 when (vm.toggle(fruit.id, unlocked)) {
-                                    IngredientSelection.Change.Full -> toaster.show(context.getString(R.string.ingredients_full, SmoothieRules.MAX_INGREDIENTS), ToastKind.ERROR)
-                                    IngredientSelection.Change.Locked -> toaster.show(context.getString(R.string.ingredients_locked), ToastKind.ERROR)
+                                    IngredientSelection.Change.Full -> toaster.show(res.getString(R.string.ingredients_full, SmoothieRules.MAX_INGREDIENTS), ToastKind.ERROR)
+                                    IngredientSelection.Change.Locked -> toaster.show(res.getString(R.string.ingredients_locked), ToastKind.ERROR)
                                     is IngredientSelection.Change.Updated -> audio.play(Sfx.SPLASH)
                                 }
                             }

@@ -313,8 +313,9 @@ fun RoundIconButton(
 }
 
 @Composable
-fun CoinIcon(modifier: Modifier = Modifier.size(22.dp)) {
-    Canvas(modifier) {
+fun CoinIcon(modifier: Modifier = Modifier) {
+    // A size set by the caller is applied first and wins; otherwise the icon is 22dp.
+    Canvas(modifier.size(22.dp)) {
         val r = size.minDimension / 2f
         drawCircle(FruviColors.CoinDark, r, center + Offset(0f, r * 0.08f))
         drawCircle(Brush.radialGradient(listOf(Color(0xFFFFE680), FruviColors.Coin), center - Offset(r * 0.3f, r * 0.3f), r * 1.4f), r * 0.9f, center)
@@ -351,7 +352,7 @@ fun CoinChip(coins: Long, modifier: Modifier = Modifier) {
     StatChip(
         text = coins.toString(),
         modifier = modifier,
-        contentDescription = stringResource(R.string.cd_coins, coins),
+        contentDescription = androidx.compose.ui.res.pluralStringResource(R.plurals.cd_coins, coins.coerceIn(0, Int.MAX_VALUE.toLong()).toInt(), coins),
     ) { CoinIcon() }
 }
 
@@ -377,7 +378,7 @@ fun FruviProgressBar(progress: Float, modifier: Modifier = Modifier, color: Colo
 }
 
 @Composable
-fun StarRow(stars: Int, max: Int = 3, size: Dp = 28.dp, modifier: Modifier = Modifier) {
+fun StarRow(stars: Int, modifier: Modifier = Modifier, max: Int = 3, size: Dp = 28.dp) {
     val desc = stringResource(R.string.cd_stars, stars, max)
     Row(modifier.semantics(mergeDescendants = true) { contentDescription = desc }) {
         for (i in 0 until max) {

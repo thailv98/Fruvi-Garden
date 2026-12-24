@@ -1,6 +1,7 @@
 package com.fruvi.garden.core.common
 
 import android.content.Context
+import androidx.core.content.edit
 import android.content.res.Configuration
 import android.os.LocaleList
 import java.util.Locale
@@ -20,7 +21,7 @@ object LocaleHelper {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, SYSTEM) ?: SYSTEM
 
     fun save(context: Context, language: String) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, language).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putString(KEY, language) }
     }
 
     fun wrap(base: Context): Context {

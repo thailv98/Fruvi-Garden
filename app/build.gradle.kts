@@ -27,6 +27,12 @@ android {
         localeFilters += listOf("en", "vi")
     }
 
+    bundle {
+        // The app switches between English and Vietnamese in-app, so both languages must ship
+        // in every install instead of being split by the device locale.
+        language { enableSplit = false }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true

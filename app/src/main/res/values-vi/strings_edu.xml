@@ -64,7 +64,9 @@
     <string name="parent_gameplay">Cách chơi</string>
     <string name="parent_gate_delete">Xóa</string>
     <string name="parent_gate_intro">Khu vực này dành cho người lớn. Vui lòng trả lời để tiếp tục.</string>
-    <string name="parent_gate_locked">Thử quá nhiều lần. Vui lòng đợi %1$d giây.</string>
+    <plurals name="parent_gate_locked">
+        <item quantity="other">Thử quá nhiều lần. Vui lòng đợi %1$d giây.</item>
+    </plurals>
     <string name="parent_gate_question">%1$d × %2$d bằng bao nhiêu?</string>
     <string name="parent_gate_wrong">Chưa đúng. Hãy thử câu này.</string>
     <string name="parent_hazards">Vật cản có gai</string>

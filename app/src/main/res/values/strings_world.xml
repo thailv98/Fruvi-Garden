@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- PluralsCandidate is ignored only where the count is always above 1 (catalog rewards,
+         prices, targets and limits, guarded by CatalogTest) or reads as "X of Y". -->
     <string name="achievement_done">Completed!</string>
     <string name="achievement_unlocked">Achievement unlocked: %1$s</string>
     <string name="achievements_title">Achievements</string>
@@ -18,7 +20,7 @@
     <string name="collection_profile">My level</string>
     <string name="collection_recipes">Recipes</string>
     <string name="collection_title">Collection</string>
-    <string name="collection_unlock_info">Unlocks for free at level %1$d, or unlock it now for %2$d coins.</string>
+    <string name="collection_unlock_info" tools:ignore="PluralsCandidate">Unlocks for free at level %1$d, or unlock it now for %2$d coins.</string>
     <string name="collection_unlock_now">Unlock %1$d</string>
     <string name="collection_unlocked_toast">%1$s joined your collection!</string>
     <string name="collection_your_level">Your level: %1$d</string>
@@ -30,7 +32,7 @@
     <string name="garden_decor_place">Place</string>
     <string name="garden_decor_remove">Put away</string>
     <string name="garden_harvest">Harvest</string>
-    <string name="garden_harvested">Harvested %1$s! +%2$d coins, +%3$d XP</string>
+    <string name="garden_harvested" tools:ignore="PluralsCandidate">Harvested %1$s! +%2$d coins, +%3$d XP</string>
     <string name="garden_hint">Tap a plot to plant, water and harvest.</string>
     <string name="garden_how">Plant a seed, water it once in every stage to speed it up, and harvest when it sparkles. Plants keep growing while the app is closed and never wilt.</string>
     <string name="garden_how_title">How the garden works</string>
@@ -45,7 +47,7 @@
     <string name="garden_plots_owned">Plots: %1$d/%2$d</string>
     <string name="garden_ready">Ready to harvest!</string>
     <string name="garden_ready_count">Plants ready to harvest: %1$d</string>
-    <string name="garden_seed_info">Grows in %1$d min · harvest +%2$d coins</string>
+    <string name="garden_seed_info" tools:ignore="PluralsCandidate">Grows in %1$d min · harvest +%2$d coins</string>
     <string name="garden_shop_decor">Decorations</string>
     <string name="garden_shop_plots">Plots</string>
     <string name="garden_shop_title">Garden Shop</string>
@@ -61,8 +63,8 @@
     <string name="ingredients_blend">Blend!</string>
     <string name="ingredients_clear">Clear</string>
     <string name="ingredients_empty_slot">Empty slot</string>
-    <string name="ingredients_full">A cup holds up to %1$d fruits.</string>
-    <string name="ingredients_hint">Pick %1$d to %2$d fruits</string>
+    <string name="ingredients_full" tools:ignore="PluralsCandidate">A cup holds up to %1$d fruits.</string>
+    <string name="ingredients_hint" tools:ignore="PluralsCandidate">Pick %1$d to %2$d fruits</string>
     <string name="ingredients_known_recipe">You know this one: %1$s</string>
     <string name="ingredients_locked">Unlock this fruit first.</string>
     <string name="ingredients_mystery">A mystery mix! Try it and see.</string>
@@ -71,14 +73,14 @@
     <string name="ingredients_remove">Remove</string>
     <string name="ingredients_selected">Selected</string>
     <string name="ingredients_title">Choose Fruits</string>
-    <string name="missions_claimed_toast">Mission complete! +%1$d coins, +%2$d XP</string>
+    <string name="missions_claimed_toast" tools:ignore="PluralsCandidate">Mission complete! +%1$d coins, +%2$d XP</string>
     <string name="missions_note">New missions arrive every day at midnight, in your own time zone.</string>
     <string name="missions_reset_in">New missions in %1$dh %2$02dm</string>
     <string name="missions_title">Daily Missions</string>
     <string name="plant_details_title">Plot %1$d</string>
     <string name="profile_avatar">Avatar</string>
     <string name="profile_name">Name</string>
-    <string name="profile_name_hint">Up to %1$d letters. Use a nickname, not your real name.</string>
+    <string name="profile_name_hint" tools:ignore="PluralsCandidate">Up to %1$d letters. Use a nickname, not your real name.</string>
     <string name="profile_save">Save name</string>
     <string name="profile_saved">Saved!</string>
     <string name="profile_stats">Stats</string>

@@ -42,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -98,7 +97,7 @@ fun CollectionScreen(onNavigate: (String) -> Unit) {
     val c = LocalAppContainer.current
     val toaster = LocalToaster.current
     val audio = LocalAudio.current
-    val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     val vm: CollectionViewModel = viewModel { CollectionViewModel(c.coordinator) }
     val player by c.progress.player.collectAsStateWithLifecycle(initialValue = PlayerProfile("", "apple", 0, 0))
     val unlocked by c.progress.unlockedFruits.collectAsStateWithLifecycle(initialValue = emptySet())
@@ -112,9 +111,9 @@ fun CollectionScreen(onNavigate: (String) -> Unit) {
             when (r) {
                 PurchaseResult.SUCCESS -> {
                     audio.play(Sfx.ACHIEVEMENT)
-                    toaster.show(context.getString(R.string.collection_unlocked_toast, context.getString(FruitCatalog.require(id).nameRes)), ToastKind.SUCCESS, id)
+                    toaster.show(res.getString(R.string.collection_unlocked_toast, res.getString(FruitCatalog.require(id).nameRes)), ToastKind.SUCCESS, id)
                 }
-                PurchaseResult.INSUFFICIENT_COINS -> { audio.play(Sfx.WRONG); toaster.show(context.getString(R.string.not_enough_coins), ToastKind.ERROR) }
+                PurchaseResult.INSUFFICIENT_COINS -> { audio.play(Sfx.WRONG); toaster.show(res.getString(R.string.not_enough_coins), ToastKind.ERROR) }
                 else -> Unit
             }
         }
@@ -145,7 +144,7 @@ fun CollectionScreen(onNavigate: (String) -> Unit) {
                 val owned = fruit.id in unlocked
                 val name = stringResource(fruit.nameRes)
                 GameCard(
-                    Modifier.testTag("collection_${fruit.id}").semantics { stateDescription = if (owned) context.getString(R.string.unlocked) else context.getString(R.string.locked) },
+                    Modifier.testTag("collection_${fruit.id}").semantics { stateDescription = if (owned) res.getString(R.string.unlocked) else res.getString(R.string.locked) },
                     onClick = { selected = fruit.id }, contentPadding = 8.dp,
                 ) {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -228,7 +227,7 @@ fun ProfileScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
     val c = LocalAppContainer.current
     val scope = rememberCoroutineScope()
     val toaster = LocalToaster.current
-    val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     val player by c.progress.player.collectAsStateWithLifecycle(initialValue = null)
     val stats by c.progress.stats.collectAsStateWithLifecycle(initialValue = emptyMap())
     val unlocked by c.progress.unlockedFruits.collectAsStateWithLifecycle(initialValue = emptySet())
@@ -266,7 +265,7 @@ fun ProfileScreen(onBack: () -> Unit, onNavigate: (String) -> Unit) {
                     stringResource(R.string.profile_save), {
                         scope.launch {
                             c.progress.updateProfile(name, p.avatarFruit)
-                            toaster.show(context.getString(R.string.profile_saved), ToastKind.SUCCESS)
+                            toaster.show(res.getString(R.string.profile_saved), ToastKind.SUCCESS)
                         }
                     },
                     Modifier.fillMaxWidth().testTag("profile_save"), enabled = name.isNotBlank() && name.trim() != p.name, height = 48.dp,
@@ -404,12 +403,12 @@ fun MissionsScreen(onBack: () -> Unit) {
     val c = LocalAppContainer.current
     val toaster = LocalToaster.current
     val audio = LocalAudio.current
-    val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     val vm: MissionsViewModel = viewModel { MissionsViewModel(c.missions, c.coordinator, c.time) }
     val state by vm.state.collectAsStateWithLifecycle()
     LaunchedEffect(vm) {
         vm.claims.collect { (m, ok) ->
-            if (ok) { audio.play(Sfx.COIN); toaster.show(context.getString(R.string.missions_claimed_toast, m.def.coins, m.def.xp), ToastKind.COINS) }
+            if (ok) { audio.play(Sfx.COIN); toaster.show(res.getString(R.string.missions_claimed_toast, m.def.coins, m.def.xp), ToastKind.COINS) }
         }
     }
     FruviScaffold(title = stringResource(R.string.missions_title), onBack = onBack) {

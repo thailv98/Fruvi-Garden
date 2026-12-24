@@ -2,7 +2,7 @@ package com.fruvi.garden.feature.parent
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -101,7 +101,7 @@ fun ParentGateView(onPassed: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) { Text(input.ifEmpty { "—" }, style = MaterialTheme.typography.headlineSmall, color = Fruvi.palette.text) }
         if (lockMs > 0) {
-            Text(stringResource(R.string.parent_gate_locked, (lockMs / 1000 + 1).toInt()), color = FruviColors.Strawberry, style = MaterialTheme.typography.titleSmall,
+            Text((lockMs / 1000 + 1).toInt().let { sec -> androidx.compose.ui.res.pluralStringResource(R.plurals.parent_gate_locked, sec, sec) }, color = FruviColors.Strawberry, style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("gate_locked"))
         } else if (message != 0) {
             Text(stringResource(message), color = FruviColors.Strawberry, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
@@ -142,6 +142,7 @@ fun ParentGateView(onPassed: () -> Unit) {
 private fun ParentContent(onNavigate: (String) -> Unit) {
     val c = LocalAppContainer.current
     val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     val toaster = LocalToaster.current
     val scope = rememberCoroutineScope()
     val settings by c.settingsStore.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
@@ -164,14 +165,14 @@ private fun ParentContent(onNavigate: (String) -> Unit) {
             ParentLink(R.string.about_title, GameIcon.INFO, "link_about") { onNavigate(Routes.ABOUT) }
             ParentLink(R.string.parent_rate, GameIcon.TROPHY, "link_rate") {
                 val id = context.packageName
-                val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$id")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                val market = Intent(Intent.ACTION_VIEW, "market://details?id=$id".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 try {
                     context.startActivity(market)
                 } catch (_: ActivityNotFoundException) {
                     try {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$id")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        context.startActivity(Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=$id".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     } catch (_: ActivityNotFoundException) {
-                        toaster.show(context.getString(R.string.parent_no_store), ToastKind.ERROR)
+                        toaster.show(res.getString(R.string.parent_no_store), ToastKind.ERROR)
                     }
                 }
             }
@@ -201,7 +202,7 @@ private fun ParentContent(onNavigate: (String) -> Unit) {
                                 c.progress.resetAll()
                                 c.initialize()
                                 c.audio.play(Sfx.BUTTON)
-                                c.toaster.show(context.getString(R.string.parent_reset_done), ToastKind.SUCCESS)
+                                c.toaster.show(res.getString(R.string.parent_reset_done), ToastKind.SUCCESS)
                             }
                         }
                     },

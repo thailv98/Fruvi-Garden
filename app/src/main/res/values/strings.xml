@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- PluralsCandidate is ignored only where the count is always above 1 (catalog rewards,
+         prices, targets and limits, guarded by CatalogTest) or reads as "X of Y". -->
     <string name="app_name">Fruvi Garden</string>
     <string name="logo_line_1">Fruvi</string>
     <string name="logo_line_2">Garden</string>
@@ -16,14 +18,18 @@
 
     <!-- Accessibility -->
     <string name="cd_back">Go back</string>
-    <string name="cd_coins">%1$d coins</string>
-    <string name="cd_stars">%1$d of %2$d stars</string>
+    <plurals name="cd_coins">
+        <item quantity="one">%1$d coin</item>
+        <item quantity="other">%1$d coins</item>
+    </plurals>
+    <string name="cd_stars" tools:ignore="PluralsCandidate">%1$d of %2$d stars</string>
     <string name="cd_pause">Pause game</string>
-    <string name="cd_lives">%1$d lives left</string>
+    <plurals name="cd_lives">
+        <item quantity="one">%1$d life left</item>
+        <item quantity="other">%1$d lives left</item>
+    </plurals>
     <string name="cd_game_area">Fruit slicing area. Swipe across fruits to slice them.</string>
     <string name="cd_game_area_tap">Fruit tapping area. Tap fruits to pop them.</string>
-    <string name="cd_locked">Locked</string>
-    <string name="cd_close">Close</string>
 
     <!-- Home -->
     <string name="home_play_now">Play Now</string>
@@ -33,10 +39,9 @@
     <string name="home_fruits_unlocked">Fruits unlocked</string>
     <string name="home_fruit_count">%1$d / %2$d</string>
     <string name="home_daily_missions">Daily missions</string>
-    <string name="home_missions_progress">%1$d of %2$d completed</string>
+    <string name="home_missions_progress" tools:ignore="PluralsCandidate">%1$d of %2$d completed</string>
     <string name="home_quick_access">Explore</string>
     <string name="home_greeting">Hello, %1$s!</string>
-    <string name="home_best_score">Best score</string>
 
     <!-- Play menu -->
     <string name="play_title">Choose a mode</string>
@@ -57,12 +62,19 @@
     <!-- Challenge -->
     <string name="challenge_title">Challenge levels</string>
     <string name="challenge_level">Level %1$d</string>
-    <string name="challenge_obj_score">Score %1$d points</string>
-    <string name="challenge_obj_slice_any">Slice %1$d fruits</string>
+    <string name="challenge_obj_score" tools:ignore="PluralsCandidate">Score %1$d points</string>
+    <string name="challenge_obj_slice_any" tools:ignore="PluralsCandidate">Slice %1$d fruits</string>
     <string name="challenge_obj_slice_fruit">Slice %1$d × %2$s</string>
     <string name="challenge_obj_combo">Reach a %1$dx combo</string>
-    <string name="challenge_obj_perfect">Make %1$d Perfect Slices</string>
-    <string name="challenge_limits">%1$ds · max %2$d mistakes</string>
+    <plurals name="challenge_obj_perfect">
+        <item quantity="one">Make %1$d Perfect Slice</item>
+        <item quantity="other">Make %1$d Perfect Slices</item>
+    </plurals>
+    <string name="challenge_limits">%1$ds · %2$s</string>
+    <plurals name="challenge_max_mistakes">
+        <item quantity="one">max %1$d mistake</item>
+        <item quantity="other">max %1$d mistakes</item>
+    </plurals>
     <string name="challenge_cleared">Cleared</string>
     <string name="challenge_locked_hint">Clear the previous level to unlock</string>
 
@@ -74,14 +86,13 @@
     <string name="hud_goal">Goal %1$d/%2$d</string>
     <string name="hud_finish">Finish</string>
     <string name="float_perfect">Perfect!</string>
-    <string name="float_combo">%1$d Combo!</string>
+    <string name="float_combo" tools:ignore="PluralsCandidate">%1$d Combo!</string>
     <string name="float_miss">Oops!</string>
     <string name="pause_title">Paused</string>
     <string name="pause_resume">Resume</string>
     <string name="pause_end_round">End round</string>
     <string name="pause_quit">Quit to menu</string>
     <string name="pause_quit_hint">Quitting discards this round.</string>
-    <string name="get_ready">Get ready!</string>
     <string name="go">Go!</string>
 
     <!-- Results -->
@@ -111,16 +122,13 @@
     <!-- Generic -->
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
-    <string name="confirm">Confirm</string>
     <string name="close">Close</string>
     <string name="claim">Claim</string>
     <string name="claimed">Claimed</string>
     <string name="locked">Locked</string>
-    <string name="unlock">Unlock</string>
     <string name="unlocked">Unlocked</string>
     <string name="not_enough_coins">Not enough coins yet. Play a round to earn more!</string>
     <string name="purchase_success">Unlocked!</string>
-    <string name="level_required">Reach level %1$d</string>
 
     <!-- Rarity -->
     <string name="rarity_common">Common</string>
