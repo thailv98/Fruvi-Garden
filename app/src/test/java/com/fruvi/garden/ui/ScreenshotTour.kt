@@ -112,5 +112,20 @@ class ScreenshotTour {
     @Test fun profile() { enabled(); screen(Routes.PROFILE, "profile", seed = richGarden) }
     @Test fun achievements() { enabled(); screen(Routes.ACHIEVEMENTS, "achievements", seed = richGarden) }
     @Test fun missions() { enabled(); screen(Routes.MISSIONS, "missions", seed = richGarden) }
+    @Test fun learningMenu() { enabled(); screen(Routes.LEARNING, "learning_menu") }
+    @Test fun learningQuiz() { enabled(); screen(Routes.learningGame("COUNTING", "MEDIUM"), "learning_counting") }
+    @Test fun learningShadow() { enabled(); screen(Routes.learningGame("SHADOWS", "HARD"), "learning_shadows") }
+    @Test fun learningMemory() { enabled(); screen(Routes.learningGame("MEMORY", "MEDIUM"), "learning_memory") }
+    @Test fun learningResult() { enabled(); screen(Routes.learningResult("QUIZ", "EASY", 5, 6, "shot"), "learning_result") }
+    @Test fun encyclopedia() { enabled(); screen(Routes.ENCYCLOPEDIA, "encyclopedia") }
+    @Test fun fruitDetail() { enabled(); screen(Routes.fruitDetail("dragonfruit"), "fruit_detail") }
+    @Config(qualifiers = "+vi") @Test fun fruitDetailVi() { enabled(); screen(Routes.fruitDetail("mango"), "fruit_detail_vi") }
+    @Config(qualifiers = "+vi") @Test fun learningMenuVi() { enabled(); screen(Routes.LEARNING, "learning_menu_vi") }
+    @Test fun twoPlayer() { enabled(); screen(Routes.TWO_PLAYER, "two_player") }
+    @Test fun twoPlayerMatch() { enabled(); screen(Routes.TWO_PLAYER_GAME, "two_player_ready") }
+    @Test fun music() { enabled(); screen(Routes.MUSIC, "music") }
+    @Test fun parentGate() { enabled(); screen(Routes.PARENT, "parent_gate") }
+    @Test fun privacy() { enabled(); screen(Routes.PRIVACY, "privacy") }
+    @Test fun about() { enabled(); screen(Routes.ABOUT, "about") }
     @Test fun homeRich() { enabled(); screen(Routes.HOME, "home_rich", seed = richGarden) }
 }

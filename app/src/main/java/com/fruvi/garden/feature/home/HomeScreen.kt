@@ -63,6 +63,9 @@ val HOME_QUICK_ACCESS = listOf(
     QuickAccess(Routes.COLLECTION, R.string.tab_collection, GameIcon.COLLECTION, FruviColors.Lemon),
     QuickAccess(Routes.MISSIONS, R.string.quick_missions, GameIcon.MISSION, FruviColors.Orange),
     QuickAccess(Routes.ACHIEVEMENTS, R.string.quick_trophies, GameIcon.TROPHY, FruviColors.Coin),
+    QuickAccess(Routes.LEARNING, R.string.quick_learn, GameIcon.BOOK, FruviColors.Sky),
+    QuickAccess(Routes.ENCYCLOPEDIA, R.string.quick_fruit_book, GameIcon.INFO, FruviColors.Orange),
+    QuickAccess(Routes.MUSIC, R.string.quick_music, GameIcon.MUSIC, FruviColors.Grape),
 )
 
 @Composable

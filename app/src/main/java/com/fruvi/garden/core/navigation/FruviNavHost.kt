@@ -80,6 +80,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fruvi.garden.feature.settings.SettingsScreen
+import com.fruvi.garden.feature.settings.SettingsLink
+import com.fruvi.garden.domain.learning.LearningDifficulty
+import com.fruvi.garden.domain.learning.LearningGame
+import com.fruvi.garden.feature.learning.LearningMenuScreen
+import com.fruvi.garden.feature.learning.LearningResultScreen
+import com.fruvi.garden.feature.learning.MemoryGameScreen
+import com.fruvi.garden.feature.learning.QuizGameScreen
+import com.fruvi.garden.feature.encyclopedia.EncyclopediaScreen
+import com.fruvi.garden.feature.encyclopedia.FruitDetailScreen
+import com.fruvi.garden.feature.twoplayer.TwoPlayerMenuScreen
+import com.fruvi.garden.feature.twoplayer.TwoPlayerMatchScreen
+import com.fruvi.garden.feature.music.MusicScreen
+import com.fruvi.garden.feature.parent.ParentZoneScreen
+import com.fruvi.garden.feature.about.AboutScreen
+import com.fruvi.garden.feature.about.PrivacyScreen
 import com.fruvi.garden.feature.splash.SplashScreen
 
 private data class Tab(val route: String, @StringRes val label: Int, val icon: GameIcon, val accent: Color)
@@ -92,6 +107,15 @@ private val TABS = listOf(
     Tab(Routes.COLLECTION, R.string.tab_collection, GameIcon.COLLECTION, FruviColors.Lemon),
     Tab(Routes.SETTINGS, R.string.tab_settings, GameIcon.SETTINGS, FruviColors.Grape),
 )
+
+private val SETTINGS_LINKS = listOf(
+    SettingsLink(Routes.PARENT, R.string.parent_title, GameIcon.PARENT),
+    SettingsLink(Routes.PRIVACY, R.string.privacy_title, GameIcon.SHIELD),
+    SettingsLink(Routes.ABOUT, R.string.about_title, GameIcon.INFO),
+)
+
+private inline fun <reified E : Enum<E>> enumArg(value: String?, fallback: E): E =
+    runCatching { enumValueOf<E>(value.orEmpty()) }.getOrDefault(fallback)
 
 fun NavHostController.navigateTab(route: String) {
     navigate(route) {
@@ -235,8 +259,64 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
             composable(Routes.PROFILE) { ProfileScreen(onBack = { navController.popBackStack() }, onNavigate = { navController.navigate(it) }) }
             composable(Routes.ACHIEVEMENTS) { AchievementsScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.MISSIONS) { MissionsScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.LEARNING) {
+                LearningMenuScreen(onBack = { navController.popBackStack() }, onStart = { g, d -> navController.navigate(Routes.learningGame(g.name, d.name)) })
+            }
+            composable(
+                Routes.LEARNING_GAME,
+                arguments = listOf(navArgument("game") { type = NavType.StringType }, navArgument("difficulty") { type = NavType.StringType }),
+            ) { backStack ->
+                val game = enumArg(backStack.arguments?.getString("game"), LearningGame.RECOGNITION)
+                val difficulty = enumArg(backStack.arguments?.getString("difficulty"), LearningDifficulty.EASY)
+                val finish: (Int, Int, String) -> Unit = { correct, total, session ->
+                    navController.navigate(Routes.learningResult(game.name, difficulty.name, correct, total, session)) {
+                        popUpTo(Routes.LEARNING) { inclusive = false }
+                    }
+                }
+                if (game == LearningGame.MEMORY) {
+                    MemoryGameScreen(difficulty, onBack = { navController.popBackStack() }, onFinished = finish)
+                } else {
+                    QuizGameScreen(game, difficulty, onBack = { navController.popBackStack() }, onFinished = finish)
+                }
+            }
+            composable(
+                Routes.LEARNING_RESULT,
+                arguments = listOf(
+                    navArgument("game") { type = NavType.StringType }, navArgument("difficulty") { type = NavType.StringType },
+                    navArgument("correct") { type = NavType.IntType }, navArgument("total") { type = NavType.IntType },
+                    navArgument("session") { type = NavType.StringType },
+                ),
+            ) { backStack ->
+                val a = backStack.arguments
+                val game = enumArg(a?.getString("game"), LearningGame.RECOGNITION)
+                val difficulty = enumArg(a?.getString("difficulty"), LearningDifficulty.EASY)
+                val total = (a?.getInt("total") ?: 0).coerceAtLeast(0)
+                LearningResultScreen(
+                    game, difficulty, (a?.getInt("correct") ?: 0).coerceIn(0, total), total, a?.getString("session").orEmpty(),
+                    onAgain = { navController.navigate(Routes.learningGame(game.name, difficulty.name)) { popUpTo(Routes.LEARNING) { inclusive = false } } },
+                    onMenu = { navController.popBackStack(Routes.LEARNING, inclusive = false) },
+                )
+            }
+            composable(Routes.ENCYCLOPEDIA) {
+                EncyclopediaScreen(onBack = { navController.popBackStack() }, onFruit = { navController.navigate(Routes.fruitDetail(it)) })
+            }
+            composable(Routes.FRUIT_DETAIL, arguments = listOf(navArgument("fruitId") { type = NavType.StringType })) { backStack ->
+                FruitDetailScreen(
+                    fruitId = backStack.arguments?.getString("fruitId").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                    onFruit = { id -> navController.navigate(Routes.fruitDetail(id)) { popUpTo(Routes.FRUIT_DETAIL) { inclusive = true } } },
+                )
+            }
+            composable(Routes.TWO_PLAYER) {
+                TwoPlayerMenuScreen(onBack = { navController.popBackStack() }, onStart = { navController.navigate(Routes.TWO_PLAYER_GAME) })
+            }
+            composable(Routes.TWO_PLAYER_GAME) { TwoPlayerMatchScreen(onExit = { navController.popBackStack(Routes.TWO_PLAYER, inclusive = false) }) }
+            composable(Routes.MUSIC) { MusicScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.PARENT) { ParentZoneScreen(onBack = { navController.popBackStack() }, onNavigate = { navController.navigate(it) }) }
+            composable(Routes.PRIVACY) { PrivacyScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.SETTINGS) {
-                SettingsScreen(onBack = null, links = emptyList(), onNavigate = { navController.navigate(it) })
+                SettingsScreen(onBack = null, links = SETTINGS_LINKS, onNavigate = { navController.navigate(it) })
             }
         }
         AnimatedVisibility(

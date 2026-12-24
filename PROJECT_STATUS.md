@@ -3,7 +3,7 @@
 _Last updated: 2026-12-24_
 
 ## Current phase
-Phase 2 (game world and progression) is complete. Phase 3 (education and advanced features) is next.
+Phases 1–3 are complete. Phase 4 (audit, release build and documentation) is next.
 
 ## Phase 1: Foundation and core gameplay (done)
 - Gradle Kotlin DSL project (AGP 8.13.2, Kotlin 2.2.21, Compose BOM 2025.12.00, compileSdk/targetSdk 36, minSdk 26)
@@ -31,12 +31,29 @@ Phase 2 (game world and progression) is complete. Phase 3 (education and advance
 - The bottom bar has all 6 tabs: Home, Play, Smoothie, Garden, Collection, Settings.
 - EN/VI strings for all new screens, with plurals.
 
+## Phase 3: Education and advanced features (done)
+- Learning games: 7 games (Name the Fruit, Colour Match, Fruit Counting, Find the Same, Shadow Guess, Memory Cards, Fruit Quiz) built on a bank of 200 tasks. Rounds are randomized, with Easy, Medium and Hard levels (more options, larger counts, same-colour distractors on Hard). Each game and level keeps its best star rating, and every session is rewarded only once.
+- Fruit Book (encyclopedia): 30 entries showing the pronunciation, the name in the other language, colour, rarity, description and fun fact. Optional read-aloud uses the device's offline text-to-speech; the buttons are disabled, with a note, when no voice is installed.
+- Two-player local mode: two pass-and-play rounds on the same seed so both players get identical fruits, a winner/draw screen and rematch. A Parent Zone setting turns it on or off.
+- Fruit Music: 8 fruit xylophone bars and 3 original melodies.
+- Parent Zone:
+  - Multiplication gate with a 30-second lockout after 3 wrong answers.
+  - Toggles for hazards, two-player mode and reduced motion.
+  - Reset all progress with two confirmations.
+  - Privacy, About and a Google Play rating link, all behind the gate.
+- An in-app privacy policy and an About screen are also reachable from Settings.
+- Home quick access adds Learn, Fruit Book and Music.
+
 ## Verification (run in this environment)
-- `./gradlew :app:testDebugUnitTest`: 115 tests, 92 executed and passing, 0 failures. The 23 skipped tests are opt-in screenshot renders.
+- `./gradlew :app:testDebugUnitTest`: 149 tests, 111 executed and passing, 0 failures. The 38 skipped tests are opt-in screenshot renders.
   - Robolectric UI tests cover the Phase 2 flows: tab navigation, smoothie discovery, the garden cycle, the garden shop, fruit unlock, mission claim and profile save.
+  - They also cover the Phase 3 flows:
+    - A full learning round, a memory flip, and the encyclopedia in both languages.
+    - The parent gate (wrong then right answer) and the two-step reset.
+    - A two-player match and the two-player setting.
+    - Music note stats, and the Settings links to Privacy and About.
 - `./gradlew :app:assembleDebug`: succeeds.
 - No emulator is available here (no KVM). UI tests run under Robolectric instead.
 
 ## Next
-- Phase 3: encyclopedia, 7 learning games, two-player mode, Fruit Music, Parent Zone, privacy and about screens.
 - Phase 4: audit, lint, release build, documentation set.

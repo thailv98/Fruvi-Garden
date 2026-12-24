@@ -230,4 +230,26 @@ class WorldProgressTest {
         assertTrue(c.achievements.unlocked.first().isEmpty())
     }
     // endregion
+
+    // region learning
+    @Test fun `learning results reward once and keep the best stars`() = runTest {
+        val first = c.coordinator.recordLearning("l1", "QUIZ", "EASY", 5, 6)
+        assertTrue(first.newlyGranted)
+        assertEquals(2, first.stars)
+        assertFalse(c.coordinator.recordLearning("l1", "QUIZ", "EASY", 5, 6).newlyGranted)
+        c.coordinator.recordLearning("l2", "QUIZ", "EASY", 1, 6)
+        assertEquals(2, c.learning.stars.first()["QUIZ|EASY"])
+        c.coordinator.recordLearning("l3", "QUIZ", "EASY", 6, 6)
+        assertEquals(3, c.learning.stars.first()["QUIZ|EASY"])
+        assertEquals(1L, c.progress.currentStats()[Stat.LEARNING_GAMES_TRIED])
+        assertEquals(3L, c.progress.currentStats()[Stat.LEARNING_SESSIONS])
+    }
+
+    @Test fun `encyclopedia views count each fruit once`() = runTest {
+        c.coordinator.recordUnique("encyclopedia:apple", Stat.ENCYCLOPEDIA_VIEWED)
+        c.coordinator.recordUnique("encyclopedia:apple", Stat.ENCYCLOPEDIA_VIEWED)
+        c.coordinator.recordUnique("encyclopedia:kiwi", Stat.ENCYCLOPEDIA_VIEWED)
+        assertEquals(2L, c.progress.currentStats()[Stat.ENCYCLOPEDIA_VIEWED])
+    }
+    // endregion
 }

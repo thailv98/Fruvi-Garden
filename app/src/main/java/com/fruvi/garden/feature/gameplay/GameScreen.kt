@@ -66,10 +66,16 @@ fun GameScreen(
     challengeLevel: Int,
     onFinished: (GameSummary) -> Unit,
     onQuit: () -> Unit,
+    seed: Long? = null,
+    sessionKey: String = "",
 ) {
     val container = LocalAppContainer.current
-    val vm: GameViewModel = viewModel(key = "game-$mode-$challengeLevel") {
-        GameViewModel(mode, challengeLevel, container.progress, container.coordinator, container.settingsStore, container.audio)
+    // A fixed seed gives both two-player rounds the identical fruit sequence.
+    val vm: GameViewModel = viewModel(key = "game-$mode-$challengeLevel-$sessionKey") {
+        GameViewModel(
+            mode, challengeLevel, container.progress, container.coordinator, container.settingsStore, container.audio,
+            seed = seed ?: System.nanoTime(),
+        )
     }
     val state by vm.state.collectAsStateWithLifecycle()
 
