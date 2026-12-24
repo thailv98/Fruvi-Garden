@@ -38,6 +38,7 @@ class AppContainer(
     val missions = MissionRepository(database, progress, time)
     val achievements = AchievementRepository(database, progress, time)
     val learning = LearningRepository(database)
+    val toaster = com.fruvi.garden.core.designsystem.Toaster()
     val coordinator = ProgressCoordinator(progress, smoothies, garden, missions, achievements, learning)
 
     /** Creates first-run rows for every system (idempotent). */

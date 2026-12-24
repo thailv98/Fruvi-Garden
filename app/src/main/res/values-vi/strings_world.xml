@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="achievement_done">Đã hoàn thành!</string>
+    <string name="achievement_unlocked">Mở khóa thành tích: %1$s</string>
+    <string name="achievements_title">Thành tích</string>
+    <string name="blend_error_duplicate">Mỗi loại quả chỉ được thêm một lần.</string>
+    <string name="blend_error_too_many">Quá nhiều quả cho một cốc.</string>
+    <string name="blend_error_unknown">Có một loại quả không có trong vườn.</string>
+    <string name="blender_adding">Đang cho quả vào…</string>
+    <string name="blender_blending">Rè rè! Đang xay…</string>
+    <string name="blender_done">Sinh tố xong rồi!</string>
+    <string name="blender_title">Máy xay</string>
+    <string name="collection_achievements">Thành tích</string>
+    <string name="collection_decorations">Đồ trang trí</string>
+    <string name="collection_fruits">Trái cây %1$d/%2$d</string>
+    <string name="collection_learn_more">Tìm hiểu thêm</string>
+    <string name="collection_level_short">Cấp %1$d</string>
+    <string name="collection_profile">Cấp của bé</string>
+    <string name="collection_recipes">Công thức</string>
+    <string name="collection_title">Bộ sưu tập</string>
+    <string name="collection_unlock_info">Mở miễn phí ở cấp %1$d, hoặc mở ngay với %2$d xu.</string>
+    <string name="collection_unlock_now">Mở khóa %1$d</string>
+    <string name="collection_unlocked_toast">%1$s đã vào bộ sưu tập!</string>
+    <string name="collection_your_level">Cấp của bé: %1$d</string>
+    <string name="count_of">%1$d/%2$d</string>
+    <string name="count_of_long">%1$d/%2$d</string>
+    <string name="garden_all_plots">Đã có đủ ô đất</string>
+    <string name="garden_buy_plot">Mua ô đất (%1$d)</string>
+    <string name="garden_choose_seed">Chọn hạt giống để trồng</string>
+    <string name="garden_decor_place">Đặt vào vườn</string>
+    <string name="garden_decor_remove">Cất đi</string>
+    <string name="garden_harvest">Thu hoạch</string>
+    <string name="garden_harvested">Đã thu hoạch %1$s! +%2$d xu, +%3$d XP</string>
+    <string name="garden_hint">Chạm vào ô đất để trồng, tưới và thu hoạch.</string>
+    <string name="garden_how">Gieo hạt, tưới nước một lần ở mỗi giai đoạn để cây lớn nhanh hơn, và thu hoạch khi cây lấp lánh. Cây vẫn lớn khi đóng ứng dụng và không bao giờ héo.</string>
+    <string name="garden_how_title">Khu vườn hoạt động thế nào</string>
+    <string name="garden_max_level">Cấp tối đa</string>
+    <string name="garden_no_decor">Mua đồ trang trí trong cửa hàng để khu vườn thêm xinh.</string>
+    <string name="garden_not_now">Bây giờ chưa làm được việc này.</string>
+    <string name="garden_offline_note">Cây vẫn tiếp tục lớn ngay cả khi trò chơi đóng.</string>
+    <string name="garden_open_plot">Mở ô đất</string>
+    <string name="garden_planted">Đã gieo hạt!</string>
+    <string name="garden_plot_bought">Ô đất mới đã sẵn sàng!</string>
+    <string name="garden_plot_level">Cấp ô đất %1$d/%2$d</string>
+    <string name="garden_plots_owned">Ô đất: %1$d/%2$d</string>
+    <string name="garden_ready">Sẵn sàng thu hoạch!</string>
+    <string name="garden_ready_count">Cây sẵn sàng thu hoạch: %1$d</string>
+    <string name="garden_seed_info">Lớn trong %1$d phút · thu hoạch +%2$d xu</string>
+    <string name="garden_shop_decor">Đồ trang trí</string>
+    <string name="garden_shop_plots">Ô đất</string>
+    <string name="garden_shop_title">Cửa hàng vườn</string>
+    <string name="garden_tap_to_plant">Chạm để trồng</string>
+    <string name="garden_time_left">%1$dp %2$02ds</string>
+    <string name="garden_title">Vườn trái cây</string>
+    <string name="garden_upgrade_desc">Ô đất được nâng cấp giúp cây lớn nhanh hơn và cho nhiều quả hơn.</string>
+    <string name="garden_upgrade_hint">Nâng cấp ô đất trong trang chi tiết của ô.</string>
+    <string name="garden_upgrade_price">Nâng cấp (%1$d)</string>
+    <string name="garden_upgraded">Đã nâng cấp ô đất!</string>
+    <string name="garden_water">Tưới nước</string>
+    <string name="garden_watered_note">Đã tưới ở giai đoạn này. Hãy quay lại ở giai đoạn tiếp theo nhé!</string>
+    <string name="ingredients_blend">Xay!</string>
+    <string name="ingredients_clear">Xóa hết</string>
+    <string name="ingredients_empty_slot">Ô trống</string>
+    <string name="ingredients_full">Một cốc chứa tối đa %1$d loại quả.</string>
+    <string name="ingredients_hint">Chọn từ %1$d đến %2$d loại quả</string>
+    <string name="ingredients_known_recipe">Bé đã biết món này: %1$s</string>
+    <string name="ingredients_locked">Hãy mở khóa loại quả này trước.</string>
+    <string name="ingredients_mystery">Một món bí ẩn! Thử xem nào.</string>
+    <string name="ingredients_need_more">Hãy thêm ít nhất hai loại quả.</string>
+    <string name="ingredients_new_recipe">Ồ, có vẻ là một công thức mới!</string>
+    <string name="ingredients_remove">Bỏ ra</string>
+    <string name="ingredients_selected">Đã chọn</string>
+    <string name="ingredients_title">Chọn trái cây</string>
+    <string name="missions_claimed_toast">Hoàn thành nhiệm vụ! +%1$d xu, +%2$d XP</string>
+    <string name="missions_note">Nhiệm vụ mới xuất hiện mỗi ngày lúc nửa đêm theo múi giờ của bé.</string>
+    <string name="missions_reset_in">Nhiệm vụ mới sau %1$d giờ %2$02d phút</string>
+    <string name="missions_title">Nhiệm vụ hằng ngày</string>
+    <string name="plant_details_title">Ô đất %1$d</string>
+    <string name="profile_avatar">Ảnh đại diện</string>
+    <string name="profile_name">Tên</string>
+    <string name="profile_name_hint">Tối đa %1$d ký tự. Hãy dùng biệt danh, không dùng tên thật.</string>
+    <string name="profile_save">Lưu tên</string>
+    <string name="profile_saved">Đã lưu!</string>
+    <string name="profile_stats">Thống kê</string>
+    <string name="profile_title">Hồ sơ của bé</string>
+    <string name="profile_total_xp">Tổng XP: %1$d</string>
+    <string name="quick_missions">Nhiệm vụ</string>
+    <string name="quick_trophies">Cúp</string>
+    <string name="recipe_book_title">Sổ công thức</string>
+    <string name="recipe_filter_all">Tất cả</string>
+    <string name="recipe_unknown">Công thức bí mật</string>
+    <string name="smoothie_back_to_lab">Về phòng sinh tố</string>
+    <string name="smoothie_discovered">Công thức đã khám phá: %1$d/%2$d</string>
+    <string name="smoothie_intro">Cho trái cây vào máy xay và khám phá các công thức bí mật!</string>
+    <string name="smoothie_make">Làm sinh tố</string>
+    <string name="smoothie_make_another">Làm cốc khác</string>
+    <string name="smoothie_mystery_desc">Không phải công thức đã biết, nhưng vẫn ngon! Hãy thử kết hợp khác để tìm công thức bí mật.</string>
+    <string name="smoothie_mystery_mix">Món bí ẩn</string>
+    <string name="smoothie_new_discovery">Công thức mới!</string>
+    <string name="smoothie_result_title">Sinh tố của bé</string>
+    <string name="smoothie_tip">Mỗi công thức dùng từ 2 đến 5 loại quả khác nhau. Sổ công thức gợi ý một nguyên liệu của mỗi công thức bí mật.</string>
+    <string name="smoothie_tip_title">Mẹo</string>
+    <string name="smoothie_title">Phòng sinh tố</string>
+    <string name="smoothie_try_again">Thử lại</string>
+    <string name="stage_empty">Trống</string>
+    <string name="stage_growing">Đang lớn</string>
+    <string name="stage_harvest">Chín rồi!</string>
+    <string name="stage_mature">Trưởng thành</string>
+    <string name="stage_seed">Hạt giống</string>
+    <string name="stage_sprout">Nảy mầm</string>
+    <string name="stat_best_classic">Điểm Cổ điển cao nhất</string>
+    <string name="stat_best_combo">Combo cao nhất</string>
+    <string name="stat_best_tap">Điểm Chạm cao nhất</string>
+    <string name="stat_best_time_attack">Điểm Đua giờ cao nhất</string>
+    <string name="stat_challenges">Thử thách đã vượt qua</string>
+    <string name="stat_coins_earned">Xu đã kiếm được</string>
+    <string name="stat_correct_answers">Câu trả lời đúng</string>
+    <string name="stat_fruits_sliced">Trái cây đã cắt</string>
+    <string name="stat_games_played">Số ván đã chơi</string>
+    <string name="stat_harvests">Lần thu hoạch</string>
+    <string name="stat_missions">Nhiệm vụ đã hoàn thành</string>
+    <string name="stat_perfect_slices">Nhát cắt hoàn hảo</string>
+    <string name="stat_smoothies">Sinh tố đã làm</string>
+    <plurals name="mission_harvest">
+        <item quantity="other">Thu hoạch %d cây</item>
+    </plurals>
+    <plurals name="mission_learn">
+        <item quantity="other">Hoàn thành %d trò chơi học tập</item>
+    </plurals>
+    <plurals name="mission_perfect">
+        <item quantity="other">Thực hiện %d nhát cắt hoàn hảo</item>
+    </plurals>
+    <plurals name="mission_play">
+        <item quantity="other">Chơi %d ván</item>
+    </plurals>
+    <plurals name="mission_quiz">
+        <item quantity="other">Trả lời đúng %d câu hỏi</item>
+    </plurals>
+    <plurals name="mission_slice">
+        <item quantity="other">Cắt %d trái cây</item>
+    </plurals>
+    <plurals name="mission_smoothie">
+        <item quantity="other">Xay %d cốc sinh tố</item>
+    </plurals>
+    <plurals name="mission_tap">
+        <item quantity="other">Chạm vỡ %d trái cây ở chế độ Chạm</item>
+    </plurals>
+    <plurals name="mission_water">
+        <item quantity="other">Tưới cây %d lần</item>
+    </plurals>
+    <plurals name="recipe_filter_fruits">
+        <item quantity="other">%d quả</item>
+    </plurals>
+    <plurals name="recipe_hint">
+        <item quantity="other">Dùng %d loại quả</item>
+    </plurals>
+    <plurals name="recipe_times_made">
+        <item quantity="other">Đã làm %d lần</item>
+    </plurals>
+    <plurals name="smoothies_made">
+        <item quantity="other">Đã làm %d cốc sinh tố</item>
+    </plurals>
+</resources>

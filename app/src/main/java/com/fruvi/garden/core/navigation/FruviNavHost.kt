@@ -57,6 +57,28 @@ import com.fruvi.garden.feature.gameplay.GameSummary
 import com.fruvi.garden.feature.gameplay.PlayMenuScreen
 import com.fruvi.garden.feature.gameplay.ResultsScreen
 import com.fruvi.garden.feature.home.HomeScreen
+import com.fruvi.garden.feature.collection.AchievementsScreen
+import com.fruvi.garden.feature.collection.CollectionScreen
+import com.fruvi.garden.feature.collection.MissionsScreen
+import com.fruvi.garden.feature.collection.ProfileScreen
+import com.fruvi.garden.feature.garden.GardenScreen
+import com.fruvi.garden.feature.garden.GardenShopScreen
+import com.fruvi.garden.feature.garden.PlantDetailsScreen
+import com.fruvi.garden.feature.smoothie.BlenderScreen
+import com.fruvi.garden.feature.smoothie.IngredientSelectScreen
+import com.fruvi.garden.feature.smoothie.IngredientSelection
+import com.fruvi.garden.feature.smoothie.RecipeBookScreen
+import com.fruvi.garden.feature.smoothie.SmoothieLabScreen
+import com.fruvi.garden.feature.smoothie.SmoothieResultScreen
+import com.fruvi.garden.core.designsystem.LocalToaster
+import com.fruvi.garden.core.designsystem.ToastHost
+import com.fruvi.garden.core.designsystem.ToastKind
+import com.fruvi.garden.core.di.LocalAppContainer
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fruvi.garden.feature.settings.SettingsScreen
 import com.fruvi.garden.feature.splash.SplashScreen
 
@@ -65,6 +87,9 @@ private data class Tab(val route: String, @StringRes val label: Int, val icon: G
 private val TABS = listOf(
     Tab(Routes.HOME, R.string.tab_home, GameIcon.HOME, FruviColors.Strawberry),
     Tab(Routes.PLAY, R.string.tab_play, GameIcon.PLAY, FruviColors.Orange),
+    Tab(Routes.SMOOTHIE, R.string.tab_smoothie, GameIcon.SMOOTHIE, FruviColors.Strawberry),
+    Tab(Routes.GARDEN, R.string.tab_garden, GameIcon.GARDEN, FruviColors.Leaf),
+    Tab(Routes.COLLECTION, R.string.tab_collection, GameIcon.COLLECTION, FruviColors.Lemon),
     Tab(Routes.SETTINGS, R.string.tab_settings, GameIcon.SETTINGS, FruviColors.Grape),
 )
 
@@ -88,7 +113,22 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
     val entry by navController.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val showBar = route in Routes.tabs
+    val container = LocalAppContainer.current
+    val audio = LocalAudio.current
+    val context = LocalContext.current
+    val missions by remember(container) {
+        container.missions.observeToday(container.time.todayKey())
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
 
+    // Celebrate every achievement as it unlocks, wherever the player is.
+    LaunchedEffect(container) {
+        container.coordinator.unlockedAchievements.collect { def ->
+            audio.play(Sfx.ACHIEVEMENT)
+            container.toaster.show(context.getString(R.string.achievement_unlocked, context.getString(def.titleRes)), ToastKind.TROPHY, def.iconFruit)
+        }
+    }
+
+    CompositionLocalProvider(LocalToaster provides container.toaster) {
     Box(Modifier.fillMaxSize()) {
         NavHost(navController, startDestination = startDestination, modifier = Modifier.fillMaxSize()) {
             composable(Routes.SPLASH) {
@@ -101,8 +141,9 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
             }
             composable(Routes.HOME) {
                 HomeScreen(
-                    onNavigate = { navController.navigate(it) },
+                    onNavigate = { r -> if (r in Routes.tabs) navController.navigateTab(r) else navController.navigate(r) },
                     onPlayNow = { navController.navigateTab(Routes.PLAY) },
+                    missions = missions,
                 )
             }
             composable(Routes.PLAY) {
@@ -149,6 +190,51 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
                     onHome = { navController.goHome() },
                 )
             }
+            composable(Routes.SMOOTHIE) {
+                SmoothieLabScreen(onSelect = { navController.navigate(Routes.SMOOTHIE_SELECT) }, onRecipeBook = { navController.navigate(Routes.RECIPE_BOOK) })
+            }
+            composable(Routes.SMOOTHIE_SELECT) {
+                IngredientSelectScreen(onBack = { navController.popBackStack() }, onBlend = { navController.navigate(Routes.smoothieBlend(it)) })
+            }
+            composable(Routes.SMOOTHIE_BLEND, arguments = listOf(navArgument("ingredients") { type = NavType.StringType })) { backStack ->
+                val ids = IngredientSelection.parse(backStack.arguments?.getString("ingredients"))
+                BlenderScreen(
+                    ingredients = ids,
+                    onDone = { session ->
+                        navController.navigate(Routes.smoothieResult(ids, session)) {
+                            popUpTo(Routes.SMOOTHIE) { inclusive = false }
+                        }
+                    },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(
+                Routes.SMOOTHIE_RESULT,
+                arguments = listOf(navArgument("ingredients") { type = NavType.StringType }, navArgument("session") { type = NavType.StringType }),
+            ) { backStack ->
+                val ids = IngredientSelection.parse(backStack.arguments?.getString("ingredients"))
+                val session = backStack.arguments?.getString("session").orEmpty()
+                SmoothieResultScreen(
+                    ingredients = ids, sessionId = session,
+                    onAgain = { navController.navigate(Routes.SMOOTHIE_SELECT) { popUpTo(Routes.SMOOTHIE) { inclusive = false } } },
+                    onRecipeBook = { navController.navigate(Routes.RECIPE_BOOK) { popUpTo(Routes.SMOOTHIE) { inclusive = false } } },
+                    onDone = { navController.popBackStack(Routes.SMOOTHIE, inclusive = false) },
+                )
+            }
+            composable(Routes.RECIPE_BOOK) { RecipeBookScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.GARDEN) {
+                GardenScreen(onPlot = { navController.navigate(Routes.plantDetails(it)) }, onShop = { navController.navigate(Routes.GARDEN_SHOP) })
+            }
+            composable(Routes.PLANT_DETAILS, arguments = listOf(navArgument("index") { type = NavType.IntType })) { backStack ->
+                PlantDetailsScreen(index = backStack.arguments?.getInt("index") ?: 0, onBack = { navController.popBackStack() })
+            }
+            composable(Routes.GARDEN_SHOP) { GardenShopScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.COLLECTION) {
+                CollectionScreen(onNavigate = { navController.navigate(it) })
+            }
+            composable(Routes.PROFILE) { ProfileScreen(onBack = { navController.popBackStack() }, onNavigate = { navController.navigate(it) }) }
+            composable(Routes.ACHIEVEMENTS) { AchievementsScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.MISSIONS) { MissionsScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.SETTINGS) {
                 SettingsScreen(onBack = null, links = emptyList(), onNavigate = { navController.navigate(it) })
             }
@@ -161,6 +247,8 @@ fun FruviNavHost(navController: NavHostController = rememberNavController(), sta
         ) {
             GameBottomBar(current = route, onSelect = { navController.navigateTab(it) })
         }
+        ToastHost(container.toaster, Modifier.align(Alignment.TopCenter))
+    }
     }
 }
 

@@ -61,11 +61,22 @@ class ScreenshotTour {
         save("fruit_gallery")
     }
 
-    private fun screen(route: String, name: String, dark: Boolean = false, advanceMs: Long = 1500) {
+    private fun screen(
+        route: String, name: String, dark: Boolean = false, advanceMs: Long = 1500,
+        seed: suspend (com.fruvi.garden.core.di.AppContainer) -> Unit = {},
+    ) {
         val container = TestApp.container(rule.activity)
+        kotlinx.coroutines.runBlocking { container.initialize(); seed(container) }
         rule.mainClock.autoAdvance = false
         rule.setContent { TestHost(container, dark) { FruviNavHost(startDestination = route) } }
-        rule.mainClock.advanceTimeBy(advanceMs)
+        // Let real database threads finish while stepping the paused frame clock.
+        var left = advanceMs
+        while (left > 0) {
+            Thread.sleep(40)
+            val step = minOf(100L, left)
+            rule.mainClock.advanceTimeBy(step)
+            left -= step
+        }
         save(name)
     }
 
@@ -76,4 +87,30 @@ class ScreenshotTour {
     @Test fun splash() { enabled(); screen(Routes.SPLASH, "splash", advanceMs = 400) }
     @Test fun settings() { enabled(); screen(Routes.SETTINGS, "settings") }
     @Test fun gameplay() { enabled(); screen(Routes.game(com.fruvi.garden.domain.model.GameMode.CLASSIC), "game_classic", advanceMs = 3500) }
+
+    private val richGarden: suspend (com.fruvi.garden.core.di.AppContainer) -> Unit = { c ->
+        c.progress.grantOnce("seed", com.fruvi.garden.domain.model.Reward(3000, 900))
+        c.coordinator.afterChange()
+        c.coordinator.buyPlot(); c.coordinator.buyPlot()
+        listOf("apple", "banana", "orange", "strawberry").forEachIndexed { i, f -> c.coordinator.plant(i, f) }
+        c.coordinator.buyDecoration("fence"); c.coordinator.buyDecoration("windmill"); c.coordinator.buyDecoration("pond")
+        com.fruvi.garden.domain.catalog.RecipeCatalog.all.filter { r -> r.ingredients.all { it in c.progress.currentUnlocked() } }
+            .take(4).forEachIndexed { i, r -> c.coordinator.blend("shot$i", r.ingredients.toList()) }
+    }
+
+    @Test fun smoothieLab() { enabled(); screen(Routes.SMOOTHIE, "smoothie_lab", seed = richGarden) }
+    @Test fun ingredients() { enabled(); screen(Routes.SMOOTHIE_SELECT, "smoothie_select", seed = richGarden) }
+    @Test fun blender() { enabled(); screen(Routes.smoothieBlend(listOf("strawberry", "banana", "orange")), "smoothie_blender", advanceMs = 2000) }
+    @Test fun smoothieResult() { enabled(); screen(Routes.smoothieResult(listOf("strawberry", "banana"), "abc"), "smoothie_result", advanceMs = 5000) }
+    @Test fun recipeBook() { enabled(); screen(Routes.RECIPE_BOOK, "recipe_book", seed = richGarden) }
+    @Test fun garden() { enabled(); screen(Routes.GARDEN, "garden", seed = richGarden) }
+    @Test fun gardenDark() { enabled(); screen(Routes.GARDEN, "garden_dark", dark = true, seed = richGarden) }
+    @Test fun plantDetails() { enabled(); screen(Routes.plantDetails(1), "plant_details", seed = richGarden) }
+    @Test fun seedPicker() { enabled(); screen(Routes.plantDetails(4), "seed_picker", advanceMs = 5000, seed = richGarden) }
+    @Test fun gardenShop() { enabled(); screen(Routes.GARDEN_SHOP, "garden_shop", seed = richGarden) }
+    @Test fun collection() { enabled(); screen(Routes.COLLECTION, "collection", seed = richGarden) }
+    @Test fun profile() { enabled(); screen(Routes.PROFILE, "profile", seed = richGarden) }
+    @Test fun achievements() { enabled(); screen(Routes.ACHIEVEMENTS, "achievements", seed = richGarden) }
+    @Test fun missions() { enabled(); screen(Routes.MISSIONS, "missions", seed = richGarden) }
+    @Test fun homeRich() { enabled(); screen(Routes.HOME, "home_rich", seed = richGarden) }
 }

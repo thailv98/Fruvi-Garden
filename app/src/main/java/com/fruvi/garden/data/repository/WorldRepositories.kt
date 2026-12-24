@@ -243,7 +243,10 @@ class GardenRepository(
         val fruit = plot.fruitId ?: return@withTransaction GardenActionResult.NotAllowed
         val status = GardenRules.status(plot.toModel(), time.nowMillis())
         if (!status.canWater) return@withTransaction GardenActionResult.NotAllowed
-        dao.upsertPlot(plot.copy(boostMs = plot.boostMs + GardenRules.waterBoost(fruit, plot.level), wateredStage = status.stage.ordinal))
+        val watered = plot.copy(boostMs = plot.boostMs + GardenRules.waterBoost(fruit, plot.level))
+        // Mark the stage the plant reaches after the boost, so watering can't be chained to skip stages.
+        val reached = GardenRules.status(watered.toModel(), time.nowMillis()).stage
+        dao.upsertPlot(watered.copy(wateredStage = maxOf(status.stage.ordinal, reached.ordinal)))
         progress.incrementStat(Stat.WATERINGS, 1)
         GardenActionResult.Success
     }

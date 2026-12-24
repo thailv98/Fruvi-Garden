@@ -6,6 +6,10 @@ plugins {
 }
 
 android {
+    // Exported Room schemas are debug-only assets so Robolectric migration tests can read them.
+    // They are never packaged into release builds.
+    sourceSets.getByName("debug").assets.srcDir("$projectDir/schemas")
+
     namespace = "com.fruvi.garden"
     compileSdk = 36
 

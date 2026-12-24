@@ -58,6 +58,11 @@ data class QuickAccess(val route: String, @StringRes val label: Int, val icon: G
 
 val HOME_QUICK_ACCESS = listOf(
     QuickAccess(Routes.PLAY, R.string.tab_play, GameIcon.PLAY, FruviColors.Strawberry),
+    QuickAccess(Routes.SMOOTHIE, R.string.tab_smoothie, GameIcon.SMOOTHIE, FruviColors.Strawberry),
+    QuickAccess(Routes.GARDEN, R.string.tab_garden, GameIcon.GARDEN, FruviColors.Leaf),
+    QuickAccess(Routes.COLLECTION, R.string.tab_collection, GameIcon.COLLECTION, FruviColors.Lemon),
+    QuickAccess(Routes.MISSIONS, R.string.quick_missions, GameIcon.MISSION, FruviColors.Orange),
+    QuickAccess(Routes.ACHIEVEMENTS, R.string.quick_trophies, GameIcon.TROPHY, FruviColors.Coin),
 )
 
 @Composable
