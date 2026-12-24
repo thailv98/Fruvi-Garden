@@ -48,7 +48,7 @@ All numbers below come from the source (`GameRules.kt`, `Garden.kt`, `Models.kt`
 - **First discovery:** 30 + 15 × ingredients coins and 20 + 10 × ingredients XP.
 - **Repeat recipe:** a small reward.
 - **Unknown mix:** 3 coins, so experimenting is never punished.
-- Each blend session pays once. The Recipe Book shows discovered recipes and hints (fruit count and tier) for the rest.
+- Each blend session pays once. The Recipe Book shows discovered recipes and hints for the rest: one ingredient and the number of fruits.
 
 ## Fruit Garden
 
