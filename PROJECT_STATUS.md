@@ -3,7 +3,7 @@
 _Last updated: 2026-12-24_
 
 ## Current phase
-Phases 1–3 are complete. Phase 4 (audit, release build and documentation) is next.
+All four phases are implemented. The project builds, lint is clean and the automated tests pass. Release still needs the developer steps in RELEASE_CHECKLIST.md: signing, a device test run, hosting the privacy policy, and the Play Console declarations.
 
 ## Phase 1: Foundation and core gameplay (done)
 - Gradle Kotlin DSL project (AGP 8.13.2, Kotlin 2.2.21, Compose BOM 2025.12.00, compileSdk/targetSdk 36, minSdk 26)
@@ -44,16 +44,29 @@ Phases 1–3 are complete. Phase 4 (audit, release build and documentation) is n
 - An in-app privacy policy and an About screen are also reachable from Settings.
 - Home quick access adds Learn, Fruit Book and Music.
 
-## Verification (run in this environment)
-- `./gradlew :app:testDebugUnitTest`: 149 tests, 111 executed and passing, 0 failures. The 38 skipped tests are opt-in screenshot renders.
-  - Robolectric UI tests cover the Phase 2 flows: tab navigation, smoothie discovery, the garden cycle, the garden shop, fruit unlock, mission claim and profile save.
-  - They also cover the Phase 3 flows:
-    - A full learning round, a memory flip, and the encyclopedia in both languages.
-    - The parent gate (wrong then right answer) and the two-step reset.
-    - A two-player match and the two-player setting.
-    - Music note stats, and the Settings links to Privacy and About.
-- `./gradlew :app:assembleDebug`: succeeds.
-- No emulator is available here (no KVM). UI tests run under Robolectric instead.
+## Phase 4: Audit and release preparation (done)
+- Audit fixes:
+  - An API 34-only call crashed daily missions on Android 8–13.
+  - Back or quit during a transition could pop two screens.
+  - The App Bundle language split dropped Vietnamese.
+  - Unsafe plurals.
+  - Compose string reads now use `LocalResources`.
+  - Unused resources removed.
+- Lint reports 0 issues. The release APK and AAB build unsigned with R8. The merged manifest and dependencies were reviewed: no permissions and no third-party SDKs.
+- New Robolectric UI tests:
+  - every game mode, results, system Back during play
+  - settings persistence, nested back navigation, state restoration
+- Instrumented smoke tests (compiled; not run, because no emulator is available).
+- Documentation: README, ARCHITECTURE, GAME_DESIGN, FEATURES, TESTING_REPORT, RELEASE_CHECKLIST, PRIVACY_POLICY, STORE_LISTING, CHANGELOG.
 
-## Next
-- Phase 4: audit, lint, release build, documentation set.
+## Verification (run in this environment, 24 Dec 2026)
+- A clean build of debug, release APK, release AAB, lint and the androidTest APK succeeds.
+- `./gradlew --no-build-cache :app:testDebugUnitTest --rerun-tasks`: 156 tests, **118 executed and passing**, 0 failures. The 38 skipped tests are the opt-in screenshot tour, which was run separately and reviewed.
+- `./gradlew :app:lintDebug`: 0 errors, 0 warnings.
+- **Not verified:** instrumented tests and manual play on a real device or emulator, because no KVM is available here. See TESTING_REPORT.md.
+
+## Remaining (developer)
+- Signing and upload key, then Play App Signing.
+- Run `connectedDebugAndroidTest` and do a manual play-through on real devices.
+- Host the privacy policy and fill in the contact details.
+- Store graphics and Play Console declarations.
